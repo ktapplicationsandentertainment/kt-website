@@ -10,6 +10,8 @@ The site is built from one list, `data/apps.json`. Change the list, save, and Cl
 | `play` | Shown on the Games page with a Google Play button. Needs `store` and `policy`. |
 | `retired` | Hidden. Its old address sends people to the Games page. Its text and policy are kept. |
 
+Each app also has a `google` note (`paid`, `unpublished` or `deleted`). It is only a record. `unpublished` games can be reworked for The Lab.
+
 ## Common jobs
 - **Retire an app:** change its status to `retired`.
 - **Add a Lab game:** put the game in `static/play/<name>/index.html`, write `content/apps/<name>.html`, and add an entry with `"status": "lab"` and `"play": "/play/<name>/index.html"`.

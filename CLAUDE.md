@@ -5,3 +5,5 @@ Read README.md first. Run `npm run build` before every commit; it checks all lin
 - The site's own privacy policy says it uses no analytics or tracking. Don't add any without asking the owner and updating that policy.
 - No paid services, servers, logins or databases. Everything must keep working if ignored for a year.
 - Don't edit `dist/`; it is rebuilt every time.
+- No ads, ever, in the site, The Lab or any app. The owner tried them and won't do it again.
+- Google Play won't let a free app become paid. An unpublished game that was free has to return as a new app with a new store ID, launched as paid.

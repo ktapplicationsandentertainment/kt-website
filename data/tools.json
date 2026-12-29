@@ -1,0 +1,27 @@
+[
+  {
+    "slug": "open-art-to-google-ads-converter-1",
+    "name": "Auto Crop Tool",
+    "card": "Instant Image adjustment: Automatically resize images to fit Google Ads."
+  },
+  {
+    "slug": "back-ground-remover-tool",
+    "name": "Background Remover",
+    "card": "Instant Background Removal: Automatically strip backgrounds from .png and .jpeg files using advanced machine learning models directly in your browser."
+  },
+  {
+    "slug": "image-bounding-box-cropper",
+    "name": "Image Bounding Box Cropper",
+    "card": "Instant Bounding Box Cropping: Automatically detect and remove excess transparent space (padding) from your .png files, reducing them to their exact content dimensions.  100% Free!"
+  },
+  {
+    "slug": "open-art-to-google-ads-converter",
+    "name": "Open Art to Google Ads Converter",
+    "card": "Instant Image adjustment: Automatically resize images to fit Google Ads."
+  },
+  {
+    "slug": "png-to-svg-converter",
+    "name": "PNG to SVG Converter",
+    "card": "Instant Vectorization: Convert raster images (PNG, JPEG) into scalable vector graphics (SVG) entirely within your web browser.  100% Free."
+  }
+]

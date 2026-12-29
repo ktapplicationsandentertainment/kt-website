@@ -1,0 +1,84 @@
+<input accept="image/png, image/jpeg" id="br-upload" multiple="" type="file"/>
+<p id="br-status">Waiting for file upload...</p>
+<div id="br-results-container" style="display: flex; flex-direction: column; gap: 30px; margin-top: 20px;"></div>
+<script>
+document.getElementById('br-upload').addEventListener('change', async (e) => {
+  const files = e.target.files;
+  if (!files.length) return;
+
+  const status = document.getElementById('br-status');
+  const container = document.getElementById('br-results-container');
+  
+  container.innerHTML = '';
+  status.innerText = 'Initializing background removal model...';
+
+  try {
+    const module = await import("https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.7.0/+esm");
+    const removeBackground = module.removeBackground || module.default.removeBackground || module.default;
+    
+    if (typeof removeBackground !== 'function') {
+      throw new Error(`Export is not a function. Keys found: ${Object.keys(module)}`);
+    }
+
+    const config = {
+      publicPath: "https://staticimgly.com/@imgly/background-removal-data/1.7.0/dist/"
+    };
+
+    for (let i = 0; i < files.length; i++) {
+      const file = files[i];
+      status.innerText = `Processing file ${i + 1} of ${files.length}: ${file.name}...`;
+
+      const row = document.createElement('div');
+      row.style.display = 'flex';
+      row.style.gap = '20px';
+      row.style.alignItems = 'flex-start';
+      row.style.borderBottom = '1px solid #eee';
+      row.style.paddingBottom = '20px';
+
+      const origDiv = document.createElement('div');
+      origDiv.innerHTML = `<h4 style="margin: 0 0 10px 0;">Original</h4><img src="${URL.createObjectURL(file)}" style="max-width: 250px; display: block;" />`;
+      
+      const resDiv = document.createElement('div');
+      resDiv.innerHTML = `<h4 style="margin: 0 0 10px 0;">Processed</h4><p id="status-${i}" style="margin: 0;">Processing...</p>`;
+      
+      const resImg = document.createElement('img');
+      resImg.style.maxWidth = '250px';
+      resImg.style.display = 'none';
+      resImg.style.marginBottom = '10px';
+      
+      const downloadBtn = document.createElement('a');
+      downloadBtn.innerText = 'Download';
+      downloadBtn.style.display = 'none';
+      downloadBtn.style.padding = '8px 15px';
+      downloadBtn.style.background = '#222';
+      downloadBtn.style.color = '#fff';
+      downloadBtn.style.textDecoration = 'none';
+      downloadBtn.style.cursor = 'pointer';
+
+      resDiv.appendChild(resImg);
+      resDiv.appendChild(downloadBtn);
+
+      row.appendChild(origDiv);
+      row.appendChild(resDiv);
+      container.appendChild(row);
+
+      const blob = await removeBackground(file, config);
+      const objectURL = URL.createObjectURL(blob);
+      
+      document.getElementById(`status-${i}`).style.display = 'none';
+      resImg.src = objectURL;
+      resImg.style.display = 'block';
+      
+      downloadBtn.href = objectURL;
+      downloadBtn.download = file.name.replace(/\.[^/.]+$/, "") + "-nobg.png";
+      downloadBtn.style.display = 'inline-block';
+    }
+
+    status.innerText = 'All files processed successfully.';
+
+  } catch (err) {
+    status.innerText = 'A critical error occurred. Check browser console.';
+    console.error('Background removal error:', err);
+  }
+});
+</script>

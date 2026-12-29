@@ -1,0 +1,409 @@
+[
+  {
+    "slug": "goblin-cart-rush",
+    "name": "Goblin Cart Rush",
+    "status": "play",
+    "card": "Steal a rune-powered cart and race it home. A one-thumb retro shooter.",
+    "store": "com.ktapp.goblincartrush",
+    "policy": "goblin-cart-rush-privacy-policy",
+    "image": "goblin-cart-rush.webp",
+    "imageSize": [
+      1024,
+      500
+    ]
+  },
+  {
+    "slug": "cavaliers-the-board-game",
+    "name": "Cavaliers The Board Game",
+    "status": "play",
+    "card": "Lead a company of knights through a year of medieval tournaments.",
+    "store": "com.ktapp.cavalierstheboardgame",
+    "policy": "cavaliers-the-board-game-privacy-policy",
+    "image": "cavaliers-the-board-game.webp",
+    "imageSize": [
+      1024,
+      500
+    ]
+  },
+  {
+    "slug": "solitaire-tableau",
+    "name": "Solitaire Tableau",
+    "status": "play",
+    "card": "Klondike, Spider and FreeCell in one app that works offline.",
+    "store": "com.ktapp.solitairetableau",
+    "policy": "solitaire-tableau-privacy-policy",
+    "image": "solitaire-tableau.webp",
+    "imageSize": [
+      1200,
+      896
+    ]
+  },
+  {
+    "slug": "stickbound-vector-salvage",
+    "name": "Stickbound Vector Salvage",
+    "status": "play",
+    "card": "A twin-stick extraction shooter where packing your loot matters.",
+    "store": "com.ktapp.stickboundvectorsalvage",
+    "demo": "com.ktapp.stickboundvectorsalvage.demo",
+    "policy": "stickbound-vector-salvage-privacy-policy",
+    "image": "stickbound-vector-salvage.webp",
+    "imageSize": [
+      1200,
+      896
+    ]
+  },
+  {
+    "slug": "stickbound-champions",
+    "name": "Stickbound Champions",
+    "status": "play",
+    "card": "Stick-figure fighting with 14 fighters and local multiplayer.",
+    "store": "com.ktapp.stickboundchampions",
+    "demo": "com.ktapp.stickboundchampions.demo",
+    "policy": "stickbound-champions-privacy-policy",
+    "image": "stickbound-champions.webp",
+    "imageSize": [
+      1200,
+      604
+    ]
+  },
+  {
+    "slug": "element-storm",
+    "name": "Element Storm",
+    "status": "play",
+    "card": "Plan like a board game, then fight it out in a twin-stick arena.",
+    "store": "com.ktapp.elementstorm",
+    "policy": "element-storm-privacy-policy",
+    "image": "element-storm.webp",
+    "imageSize": [
+      1200,
+      896
+    ]
+  },
+  {
+    "slug": "mockzee",
+    "name": "Mockzee",
+    "status": "play",
+    "card": "Classic five-dice scoring with a suit multiplier on every roll.",
+    "store": "com.mockzee",
+    "policy": "mockzee-privacy-policy",
+    "image": "mockzee.webp",
+    "imageSize": [
+      1024,
+      500
+    ]
+  },
+  {
+    "slug": "dungeons-undiscovered",
+    "name": "Dungeons Undiscovered",
+    "status": "play",
+    "card": "A 70-level first-person dungeon crawl in green-on-black ASCII.",
+    "store": "com.dungeonsundiscovered",
+    "policy": "dungeons-undiscovered-privacy-policy",
+    "image": "dungeons-undiscovered.webp",
+    "imageSize": [
+      1200,
+      581
+    ]
+  },
+  {
+    "slug": "space-defense-alpha",
+    "name": "Space Defense Alpha",
+    "status": "play",
+    "card": "A retro arcade shooter with a dreadnought boss every five levels.",
+    "store": "com.ktapp.spacedefensealpha",
+    "policy": "space-defense-alpha-privac-policy",
+    "image": "space-defense-alpha.webp",
+    "imageSize": [
+      1024,
+      500
+    ]
+  },
+  {
+    "slug": "upjumper",
+    "name": "UpJumper",
+    "status": "play",
+    "card": "Seven levels of ladders and boulders in 1980s Kaypro style.",
+    "store": "com.ktapp.upjumper",
+    "policy": "upjumper-privacy-policy",
+    "image": "upjumper.webp",
+    "imageSize": [
+      1024,
+      500
+    ]
+  },
+  {
+    "slug": "bubble-bouncer",
+    "name": "Bubble Bouncer",
+    "status": "play",
+    "card": "One paddle, one bubble. Keep it in the air.",
+    "store": "com.ktapps.bubblebouncer",
+    "policy": "bubble-bouncer-privacy-policy",
+    "image": "bubble-bouncer.webp",
+    "imageSize": [
+      800,
+      436
+    ]
+  },
+  {
+    "slug": "dungeons-undiscovered-ii",
+    "name": "Dungeons Undiscovered II",
+    "status": "web",
+    "card": "The dungeon crawl continues. Free to play in your browser.",
+    "play": "https://ktapplicationsandentertainment.github.io/dungeons-undiscovered-ii-web/",
+    "policy": "dungeons-undiscovered-ii-privacy-policy"
+  },
+  {
+    "slug": "american-zombies",
+    "name": "American Zombies",
+    "status": "retired",
+    "card": "American Zombies is a fast-paced, top-down strategy survival game that puts you on the front lines of a nationwide outbreak. Stepping into t",
+    "policy": "american-zombies-privacy-policy",
+    "image": "american-zombies.webp",
+    "imageSize": [
+      1200,
+      896
+    ]
+  },
+  {
+    "slug": "bubble-madness",
+    "name": "Bubble Madness",
+    "status": "retired",
+    "card": "Experience Bubble Madness, the ultimate ad-free arcade game. 100% pure gameplay with no ads, no in-app purchases, and no subscriptions. Play",
+    "policy": "bubble-madness-privacy-policy",
+    "image": "bubble-madness.webp",
+    "imageSize": [
+      1200,
+      600
+    ]
+  },
+  {
+    "slug": "centrifuse",
+    "name": "Centrifuse",
+    "status": "retired",
+    "card": "Experience gaming the way it was meant to be with Centrifuse, a premium orbital match game designed for players who value focus and flow. In",
+    "policy": "centrifuse-privacy-policy",
+    "image": "centrifuse.webp",
+    "imageSize": [
+      1200,
+      896
+    ]
+  },
+  {
+    "slug": "flip-folio",
+    "name": "Flip Folio",
+    "status": "retired",
+    "card": "Flip Folio is a minimalist, mathematical puzzle game developed by KT Applications and Entertainment. Players must strategically flip 3D numb",
+    "policy": "flip-folio-privacy-policy",
+    "image": "flip-folio.webp",
+    "imageSize": [
+      1200,
+      600
+    ]
+  },
+  {
+    "slug": "grime-sweeper",
+    "name": "Grime Sweeper",
+    "status": "retired",
+    "card": "\"Equip your squeegee in Grime Sweeper, the ultimate satisfying puzzle game! Enjoy a 100% ad-free mobile game experience with zero in-app pur",
+    "policy": "grime-sweeper-privacy-policy",
+    "image": "grime-sweeper.webp",
+    "imageSize": [
+      1200,
+      896
+    ]
+  },
+  {
+    "slug": "infection-inspiration",
+    "name": "Infection Inspiration",
+    "status": "retired",
+    "card": "Dive into the microscopic battlefield with Infection Inspiration, a premium tactical strategy game that pits mutating pathogens against each",
+    "policy": "infection-inspiration-privacy-policy",
+    "image": "infection-inspiration.webp",
+    "imageSize": [
+      1200,
+      896
+    ]
+  },
+  {
+    "slug": "kick-bricks",
+    "name": "Kick Bricks",
+    "status": "retired",
+    "card": "Step into the grid and take back the streets in Kick Bricks, a retro-inspired action arcade game that tests your reflexes, strategy, and spa",
+    "policy": "kick-bricks-privacy-policy",
+    "image": "kick-bricks.webp",
+    "imageSize": [
+      1200,
+      581
+    ]
+  },
+  {
+    "slug": "kinetict-tilt",
+    "name": "Kinetic Tilt",
+    "status": "retired",
+    "card": "Experience pure momentum with Kinetic Tilt, a minimalist gyroscope-driven labyrinth game that turns your device into a precision instrument.",
+    "policy": "kinetic-tilt-privacy-policy",
+    "image": "kinetict-tilt.webp",
+    "imageSize": [
+      1200,
+      581
+    ]
+  },
+  {
+    "slug": "ondu-crest",
+    "name": "Ondu Crest",
+    "status": "retired",
+    "card": "Ondu Crest is a premium, ad free, meditative rhythm-matching experience with no in app puchases designed for those who value focus, precisio",
+    "policy": "ondu-crest-privacy-policy",
+    "image": "ondu-crest.webp",
+    "imageSize": [
+      1200,
+      896
+    ]
+  },
+  {
+    "slug": "oscilla",
+    "name": "Oscilla",
+    "status": "retired",
+    "card": "Oscilla is a premium ad free, strategic puzzle game that challenges players to manage spatial real estate and exponential growth.  With no i",
+    "policy": "oscilla-privacy-policy"
+  },
+  {
+    "slug": "shadowbolt-requiem",
+    "name": "Shadowbolt Requiem",
+    "status": "retired",
+    "card": "Shadowbolt Requiem is a fast-paced, gothic action tap-shooter featuring robust roguelite mechanics. Players defend against relentless waves ",
+    "policy": "shadowbolt-requiem-privacy-policy",
+    "image": "shadowbolt-requiem.webp",
+    "imageSize": [
+      1200,
+      896
+    ]
+  },
+  {
+    "slug": "stickbound-fish-sticks",
+    "name": "Stickbound Fish Sticks",
+    "status": "retired",
+    "card": "Grab your rod and cast your line into the digital waters Stickbound Fish Sticks. Whether you are relaxing by the Home River or braving the u",
+    "policy": "stickbound-fish-sticks-privacy-policy",
+    "image": "stickbound-fish-sticks.webp",
+    "imageSize": [
+      1200,
+      896
+    ]
+  },
+  {
+    "slug": "tilt-ball-pro",
+    "name": "Tilt Ball Pro",
+    "status": "retired",
+    "card": "Master physics, gravity, and momentum in Tilt Ball Pro, a premium mobile puzzle game from KT Applications and Entertainment. Guide a metalli",
+    "policy": "tilt-ball-pro-privacy-policy",
+    "image": "tilt-ball-pro.webp",
+    "imageSize": [
+      512,
+      512
+    ]
+  },
+  {
+    "slug": "unstable-alchemy",
+    "name": "Unstable Alchemy",
+    "status": "retired",
+    "card": "Test your vocabulary under pressure. In Unstable Alchemy, players must deduce the hidden word. However, every incorrect guess increases the ",
+    "policy": "mockzee-privacy-policy-1",
+    "image": "unstable-alchemy.webp",
+    "imageSize": [
+      1024,
+      500
+    ]
+  },
+  {
+    "slug": "voidsink",
+    "name": "Void Sink",
+    "status": "retired",
+    "card": "VoidSink is an ad free high-stakes, fast-paced shape-matching puzzle game where quick reflexes and precise spatial awareness are your only l",
+    "policy": "voidsink-privacy-policy",
+    "image": "voidsink.webp",
+    "imageSize": [
+      1200,
+      896
+    ]
+  },
+  {
+    "slug": "decibel-meter",
+    "name": "Decibel Meter",
+    "status": "retired",
+    "card": "Measure and monitor environmental noise directly from your device. Decibel Meter utilizes your microphone to capture and display real-time a",
+    "policy": "decibel-meter-privacy-policy",
+    "image": "decibel-meter.webp",
+    "imageSize": [
+      1024,
+      500
+    ]
+  },
+  {
+    "slug": "quick-bubble-level",
+    "name": "Quick Bubble Level",
+    "status": "retired",
+    "card": "Turn your device into a functional and accurate bubble level. Quick Bubble Level provides immediate visual feedback to ensure your surfaces ",
+    "policy": "quick-bubble-level-privacy-policy",
+    "image": "quick-bubble-level.webp",
+    "imageSize": [
+      1024,
+      500
+    ]
+  },
+  {
+    "slug": "swiss-rounds-tournament-maker",
+    "name": "Swiss Rounds Tournament Maker",
+    "status": "retired",
+    "card": "Manage and track competitive events with ease. Swiss Rounds Tournament Maker is an application designed to handle pairings and standings for",
+    "policy": "swiss-rounds-tournament-maker-privacy-policy",
+    "image": "swiss-rounds-tournament-maker.webp",
+    "imageSize": [
+      1200,
+      581
+    ]
+  },
+  {
+    "slug": "rainbow-dream",
+    "name": "Rainbow Dream",
+    "status": "retired",
+    "card": "Explore your creativity through algorithmic design. Rainbow Dream is a generative art and drawing application that allows users to create un",
+    "policy": "rainbow-dream-privacy-policy",
+    "image": "rainbow-dream.webp",
+    "imageSize": [
+      1024,
+      500
+    ]
+  },
+  {
+    "slug": "country-quizz-ultra",
+    "name": "Country Quizz Ultra",
+    "status": "retired",
+    "card": "Test your knowledge of world geography. Country Quizz Ultra is a trivia game that challenges players to correctly identify the capital citie",
+    "policy": "country-quizz-ultra-privacy-policy",
+    "image": "country-quizz-ultra.webp",
+    "imageSize": [
+      1024,
+      500
+    ]
+  },
+  {
+    "slug": "binary-bash",
+    "name": "Binary Bash",
+    "status": "retired",
+    "card": "Test your computational speed and accuracy. Binary Bash is a timed quiz game that challenges players to solve binary addition, subtraction, ",
+    "policy": "binary-bash-privacy-policy",
+    "image": "binary-bash.webp",
+    "imageSize": [
+      1024,
+      500
+    ]
+  },
+  {
+    "slug": "video-shuffler",
+    "name": "Video Shuffler",
+    "status": "retired",
+    "card": "Create unique viewing experiences with Amazon Prime Video content. Video Shuffler allows users to build and randomize personal streaming pla",
+    "policy": "video-shuffler-privacy-policy"
+  }
+]

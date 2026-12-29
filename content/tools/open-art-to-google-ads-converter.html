@@ -1,0 +1,93 @@
+<input accept="image/png, image/jpeg" id="resize-upload" multiple="" type="file"/>
+<p id="resize-status">Waiting for file upload...</p>
+<div id="resize-results-container" style="display: flex; flex-direction: column; gap: 30px; margin-top: 20px;"></div>
+<script>
+document.getElementById('resize-upload').addEventListener('change', async (e) => {
+  const files = e.target.files;
+  if (!files.length) return;
+
+  const status = document.getElementById('resize-status');
+  const container = document.getElementById('resize-results-container');
+  
+  container.innerHTML = '';
+
+  const targetSizes = [
+    { w: 1200, h: 600, label: '1200x600' },
+    { w: 500, h: 500, label: '500x500' },
+    { w: 400, h: 500, label: '400x500' }
+  ];
+
+  for (let i = 0; i < files.length; i++) {
+    const file = files[i];
+    status.innerText = `Processing file ${i + 1} of ${files.length}: ${file.name}...`;
+
+    const row = document.createElement('div');
+    row.style.borderBottom = '1px solid #eee';
+    row.style.paddingBottom = '20px';
+
+    const title = document.createElement('h4');
+    title.innerText = `Original: ${file.name}`;
+    title.style.marginTop = '0';
+    row.appendChild(title);
+
+    const flexContainer = document.createElement('div');
+    flexContainer.style.display = 'flex';
+    flexContainer.style.gap = '20px';
+    flexContainer.style.flexWrap = 'wrap';
+    row.appendChild(flexContainer);
+
+    container.appendChild(row);
+
+    await new Promise((resolve) => {
+      const img = new Image();
+      img.onload = () => {
+        targetSizes.forEach(size => {
+          const canvas = document.createElement('canvas');
+          canvas.width = size.w;
+          canvas.height = size.h;
+          const ctx = canvas.getContext('2d');
+          
+          ctx.drawImage(img, 0, 0, size.w, size.h);
+
+          const outputContainer = document.createElement('div');
+          outputContainer.style.display = 'flex';
+          outputContainer.style.flexDirection = 'column';
+          outputContainer.style.gap = '10px';
+
+          const label = document.createElement('strong');
+          label.innerText = size.label;
+          outputContainer.appendChild(label);
+
+          const previewImg = document.createElement('img');
+          previewImg.style.maxWidth = '250px';
+          previewImg.style.border = '1px solid #ccc';
+          outputContainer.appendChild(previewImg);
+
+          const downloadBtn = document.createElement('a');
+          downloadBtn.innerText = `Download ${size.label}`;
+          downloadBtn.style.padding = '8px 15px';
+          downloadBtn.style.background = '#222';
+          downloadBtn.style.color = '#fff';
+          downloadBtn.style.textDecoration = 'none';
+          downloadBtn.style.cursor = 'pointer';
+          downloadBtn.style.textAlign = 'center';
+          outputContainer.appendChild(downloadBtn);
+
+          flexContainer.appendChild(outputContainer);
+
+          canvas.toBlob((blob) => {
+            const objectURL = URL.createObjectURL(blob);
+            previewImg.src = objectURL;
+            downloadBtn.href = objectURL;
+            downloadBtn.download = file.name.replace(/\.[^/.]+$/, "") + `-${size.label}.png`;
+          }, 'image/png');
+        });
+        resolve();
+      };
+      img.src = URL.createObjectURL(file);
+    });
+  }
+
+  status.innerText = 'All files processed successfully.';
+});
+</script>

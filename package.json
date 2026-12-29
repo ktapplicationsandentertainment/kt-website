@@ -1,0 +1,7 @@
+{
+  "name": "kt-website",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": { "build": "node build.mjs", "check-store": "node check-store.mjs" }
+}

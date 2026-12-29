@@ -1,0 +1,126 @@
+<div style="display: flex; gap: 15px; margin-bottom: 15px; flex-wrap: wrap;">
+<div>
+<label>Left (px):</label><br/>
+<input id="trim-left" min="0" style="width: 80px; padding: 5px;" type="number" value="0"/>
+</div>
+<div>
+<label>Right (px):</label><br/>
+<input id="trim-right" min="0" style="width: 80px; padding: 5px;" type="number" value="0"/>
+</div>
+<div>
+<label>Top (px):</label><br/>
+<input id="trim-top" min="0" style="width: 80px; padding: 5px;" type="number" value="0"/>
+</div>
+<div>
+<label>Bottom (px):</label><br/>
+<input id="trim-bottom" min="0" style="width: 80px; padding: 5px;" type="number" value="0"/>
+</div>
+<div>
+<label>Scale (%):</label><br/>
+<input id="scale-pct" min="1" style="width: 80px; padding: 5px;" type="number" value="100"/>
+</div>
+</div>
+<input accept="image/png, image/jpeg" id="trim-upload" multiple="" style="margin-bottom: 15px; display: block;" type="file"/>
+<button id="trim-btn" style="padding: 10px 20px; background: #222; color: #fff; border: none; cursor: pointer;">Apply Crop &amp; Resize</button>
+<p id="trim-status" style="margin-top: 15px;">Waiting for files...</p>
+<div id="trim-results-container" style="display: flex; flex-direction: column; gap: 30px; margin-top: 20px;"></div>
+<script>
+document.getElementById('trim-btn').addEventListener('click', async () => {
+  const input = document.getElementById('trim-upload');
+  const files = input.files;
+  const status = document.getElementById('trim-status');
+
+  if (!files.length) {
+    status.innerText = 'Please select files first.';
+    return;
+  }
+
+  const leftCrop = parseInt(document.getElementById('trim-left').value) || 0;
+  const rightCrop = parseInt(document.getElementById('trim-right').value) || 0;
+  const topCrop = parseInt(document.getElementById('trim-top').value) || 0;
+  const bottomCrop = parseInt(document.getElementById('trim-bottom').value) || 0;
+  const scalePct = parseInt(document.getElementById('scale-pct').value) || 100;
+  const scaleRatio = scalePct / 100;
+
+  const container = document.getElementById('trim-results-container');
+  container.innerHTML = '';
+
+  for (let i = 0; i < files.length; i++) {
+    const file = files[i];
+    status.innerText = `Processing file ${i + 1} of ${files.length}: ${file.name}...`;
+
+    const row = document.createElement('div');
+    row.style.display = 'flex';
+    row.style.gap = '20px';
+    row.style.alignItems = 'flex-start';
+    row.style.borderBottom = '1px solid #eee';
+    row.style.paddingBottom = '20px';
+
+    const origDiv = document.createElement('div');
+    origDiv.innerHTML = `<h4 style="margin: 0 0 10px 0;">Original</h4><img src="${URL.createObjectURL(file)}" style="max-width: 250px; display: block;" />`;
+
+    const resDiv = document.createElement('div');
+    resDiv.innerHTML = `<h4 style="margin: 0 0 10px 0;">Cropped & Scaled</h4>`;
+
+    const resImg = document.createElement('img');
+    resImg.style.maxWidth = '250px';
+    resImg.style.display = 'block';
+    resImg.style.marginBottom = '10px';
+
+    const downloadBtn = document.createElement('a');
+    downloadBtn.innerText = 'Download';
+    downloadBtn.style.padding = '8px 15px';
+    downloadBtn.style.background = '#222';
+    downloadBtn.style.color = '#fff';
+    downloadBtn.style.textDecoration = 'none';
+    downloadBtn.style.cursor = 'pointer';
+    downloadBtn.style.display = 'none';
+
+    resDiv.appendChild(resImg);
+    resDiv.appendChild(downloadBtn);
+
+    row.appendChild(origDiv);
+    row.appendChild(resDiv);
+    container.appendChild(row);
+
+    await new Promise((resolve) => {
+      const img = new Image();
+      img.onload = () => {
+        const cropWidth = img.width - leftCrop - rightCrop;
+        const cropHeight = img.height - topCrop - bottomCrop;
+
+        if (cropWidth > 0 && cropHeight > 0) {
+          const finalWidth = Math.max(1, Math.round(cropWidth * scaleRatio));
+          const finalHeight = Math.max(1, Math.round(cropHeight * scaleRatio));
+
+          const canvas = document.createElement('canvas');
+          canvas.width = finalWidth;
+          canvas.height = finalHeight;
+          const ctx = canvas.getContext('2d');
+
+          ctx.drawImage(
+            img, 
+            leftCrop, topCrop, cropWidth, cropHeight, 
+            0, 0, finalWidth, finalHeight
+          );
+
+          canvas.toBlob((blob) => {
+            const objectURL = URL.createObjectURL(blob);
+            resImg.src = objectURL;
+            downloadBtn.href = objectURL;
+            downloadBtn.download = file.name.replace(/\.[^/.]+$/, "") + "-modified.png";
+            downloadBtn.style.display = 'inline-block';
+            resolve();
+          }, file.type === 'image/jpeg' ? 'image/jpeg' : 'image/png');
+        } else {
+          resImg.alt = `Error: Trim values exceed image dimensions (${img.width}x${img.height}).`;
+          resolve();
+        }
+      };
+      img.src = URL.createObjectURL(file);
+    });
+  }
+
+  status.innerText = 'All files processed successfully.';
+});
+</script>

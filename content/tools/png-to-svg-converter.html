@@ -1,0 +1,82 @@
+<script src="/js/imagetracer.js"></script>
+<input accept="image/png, image/jpeg" id="svg-upload" multiple="" type="file"/>
+<p id="svg-status">Waiting for file upload...</p>
+<div id="svg-results-container" style="display: flex; flex-direction: column; gap: 30px; margin-top: 20px;"></div>
+<script>
+document.getElementById('svg-upload').addEventListener('change', async (e) => {
+  const files = e.target.files;
+  if (!files.length) return;
+
+  const status = document.getElementById('svg-status');
+  const container = document.getElementById('svg-results-container');
+  
+  container.innerHTML = '';
+
+  for (let i = 0; i < files.length; i++) {
+    const file = files[i];
+    status.innerText = `Processing file ${i + 1} of ${files.length}: ${file.name}...`;
+
+    const row = document.createElement('div');
+    row.style.display = 'flex';
+    row.style.gap = '20px';
+    row.style.alignItems = 'flex-start';
+    row.style.borderBottom = '1px solid #eee';
+    row.style.paddingBottom = '20px';
+
+    const objectURL = URL.createObjectURL(file);
+    const origDiv = document.createElement('div');
+    origDiv.innerHTML = `<h4 style="margin: 0 0 10px 0;">Original</h4><img src="${objectURL}" style="max-width: 250px; display: block;" />`;
+    
+    const resDiv = document.createElement('div');
+    resDiv.innerHTML = `<h4 style="margin: 0 0 10px 0;">Vectorized (SVG)</h4>`;
+    
+    const svgContainer = document.createElement('div');
+    svgContainer.id = `svg-out-${i}`;
+    svgContainer.style.maxWidth = '250px';
+    svgContainer.style.marginBottom = '10px';
+    svgContainer.innerText = 'Processing...';
+
+    const downloadBtn = document.createElement('a');
+    downloadBtn.innerText = 'Download SVG';
+    downloadBtn.style.display = 'none';
+    downloadBtn.style.padding = '8px 15px';
+    downloadBtn.style.background = '#222';
+    downloadBtn.style.color = '#fff';
+    downloadBtn.style.textDecoration = 'none';
+    downloadBtn.style.cursor = 'pointer';
+
+    resDiv.appendChild(svgContainer);
+    resDiv.appendChild(downloadBtn);
+
+    row.appendChild(origDiv);
+    row.appendChild(resDiv);
+    container.appendChild(row);
+
+    await new Promise((resolve) => {
+      ImageTracer.imageToSVG(
+        objectURL,
+        (svgString) => {
+          svgContainer.innerHTML = svgString;
+          
+          const generatedSvg = svgContainer.querySelector('svg');
+          if (generatedSvg) {
+            generatedSvg.style.width = '100%';
+            generatedSvg.style.height = 'auto';
+          }
+
+          const svgBlob = new Blob([svgString], { type: 'image/svg+xml;charset=utf-8' });
+          const svgUrl = URL.createObjectURL(svgBlob);
+          
+          downloadBtn.href = svgUrl;
+          downloadBtn.download = file.name.replace(/\.[^/.]+$/, "") + ".svg";
+          downloadBtn.style.display = 'inline-block';
+          resolve();
+        },
+        'default' 
+      );
+    });
+  }
+
+  status.innerText = 'All files processed successfully.';
+});
+</script>

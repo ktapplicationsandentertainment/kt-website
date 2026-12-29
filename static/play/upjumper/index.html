@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UpJumper</title>
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0;background:#0d0d0d;color:#00ff41;font:16px/1.4 ui-monospace,Consolas,monospace;overflow:hidden}
+#app{position:relative;max-width:560px;height:100%;margin:auto;display:flex;flex-direction:column;padding:8px;gap:10px;user-select:none;-webkit-user-select:none}
+#box{position:relative;flex:1;min-height:0;border:2px solid #00ff41}canvas{position:absolute;inset:0;width:100%;height:100%}
+#pad{display:flex;justify-content:space-between;gap:10px}#pad div{display:flex;gap:10px}#pad button{width:76px;height:76px;font-size:1.6rem;touch-action:none}
+button,a.b{font:700 1rem ui-monospace,Consolas,monospace;color:#00ff41;background:#0d0d0d;border:2px solid #00ff41;border-radius:0;min-height:48px;padding:0 18px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}button:active,button.on{background:#00ff41;color:#0d0d0d}button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.screen{position:absolute;inset:0;z-index:2;background:#0d0d0df2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:20px;overflow:auto}.screen p{margin:0;max-width:24rem}h1{margin:0;font-size:2.6rem}h2{margin:0}ol{margin:0;padding:0;list-style-position:inside}label{min-height:32px;display:flex;align-items:center;gap:8px}input{width:20px;height:20px;accent-color:#00ff41}[hidden]{display:none!important}
+</style></head><body><div id="app"><div id="box"><canvas id="c" aria-label="UpJumper game screen"></canvas></div>
+<div id="pad"><div><button data-k="l" aria-label="Left">◀</button><button data-k="r" aria-label="Right">▶</button></div><button id="menuBtn" style="width:auto;font-size:.9rem">Menu</button><button data-k="u" aria-label="Jump or climb">▲</button></div>
+<div class="screen" id="start"><h1>UPJUMPER</h1><p>Climb to the $. Jump the o boulders, avoid ^ spikes, and don't linger on ~ floors: they break behind you. Grab * for points and + for a life.</p><p>Arrow keys or the buttons. ▲ jumps, and climbs ladders (I).</p><button id="new">START GAME</button><button id="cont" hidden>CONTINUE</button><label><input type="checkbox" id="snd" checked> Sound</label><label><input type="checkbox" id="crt" checked> CRT filter</label><h2>HIGH SCORES</h2><ol id="tops"></ol></div>
+<div class="screen" id="over" hidden><h1>GAME OVER</h1><p id="final"></p><button id="again">PLAY AGAIN</button><button id="menu">MAIN MENU</button><a class="b" target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=com.ktapp.upjumper">Get the Android app</a></div></div>
+<script src="levels.js"></script><script src="rules.js"></script>
+<script>
+const $=i=>document.getElementById(i),cv=$('c'),g=cv.getContext('2d');let G=null,run=false,held={},tap={},last=0,acc=0,ac,tops=[5000,4000,3000,2000,1000];
+try{tops=JSON.parse(localStorage.uj_tops)||tops}catch(e){}
+function tone(f,ms,at=0){if(!$('snd').checked)return;try{ac??=new AudioContext;const o=ac.createOscillator(),v=ac.createGain(),t=ac.currentTime+at/1000;o.type='square';o.frequency.value=f;v.gain.value=.05;o.connect(v).connect(ac.destination);o.start(t);o.stop(t+ms/1000)}catch(e){}}
+const sound=s=>({jump:()=>tone(600,80),score:()=>tone(1200,50),die:()=>tone(150,400),win:()=>{tone(400,100);tone(600,100,100);tone(800,200,200)},start:()=>[440,554,659,880].forEach((f,i)=>tone(f,100,i*100))})[s]();
+function show(s){run=s==='play';$('start').hidden=s!=='start';$('over').hidden=s!=='over';$('cont').hidden=!G||G.over;$('tops').replaceChildren(...tops.map(t=>{const l=document.createElement('li');l.textContent=t;return l}));held={};tap={};document.querySelectorAll('.on').forEach(b=>b.classList.remove('on'));acc=0}
+function begin(){G=new UpJumper(sound);sound('start');show('play')}
+function draw(){const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2),W=Math.round(r.width*d),H=Math.round(r.height*d);if(!W||!H)return;if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
+ g.fillStyle='#0d0d0d';g.fillRect(0,0,W,H);if(!G)return;const w=W/GW,h=H/(GH+1),fs=Math.min(h*.8,w*1.75);g.fillStyle='#00ff41';g.font=`700 ${fs}px ui-monospace,Consolas,monospace`;g.textAlign='center';g.textBaseline='middle';
+ const put=(c,x,y)=>g.fillText(c,(x+.5)*w,(y+1.5)*h);
+ for(let y=0;y<GH;y++)for(let x=0;x<GW;x++)if(G.g[y][x]!==' ')put(G.g[y][x],x,y);
+ g.fillStyle='#fff';put('h',G.x,G.y);g.fillStyle='#ffd24a';for(const b of G.b)put('o',b.x,b.y);
+ g.fillStyle='#00ff41';g.font=`700 ${Math.min(h*.8,W/26)}px ui-monospace,Consolas,monospace`;g.fillText('LIVES: '+G.lives,W/2,h*.6);g.textAlign='left';g.fillText('SCORE: '+G.score,6*d,h*.6);g.textAlign='right';g.fillText('LEVEL '+G.level,W-6*d,h*.6);
+ if($('crt').checked){g.fillStyle='#0003';for(let y=0;y<H;y+=4*d)g.fillRect(0,y,W,2*d);const v=g.createRadialGradient(W/2,H/2,0,W/2,H/2,Math.hypot(W,H)*.6);v.addColorStop(.5,'#0000');v.addColorStop(1,'#000a');g.fillStyle=v;g.fillRect(0,0,W,H)}}
+function loop(now){acc+=Math.min(250,now-last);last=now;while(acc>=120){acc-=120;if(run){for(const k of ['l','r','u'])G.keys[k]=!!(held[k]||tap[k]);tap={};const n=G.lives;G.tick();if(G.lives<n)held={};if(G.over){if(G.score>0){tops=[...tops,G.score].sort((a,b)=>b-a).slice(0,5);try{localStorage.uj_tops=JSON.stringify(tops)}catch(e){}}$('final').textContent=`Score ${G.score}, level ${G.level}`;show('over')}}}draw();requestAnimationFrame(loop)}
+document.querySelectorAll('[data-k]').forEach(b=>{const set=v=>e=>{e.preventDefault();held[b.dataset.k]=v;if(v)tap[b.dataset.k]=true;b.classList.toggle('on',v)};b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);set(true)(e)};b.onpointerup=b.onpointercancel=set(false);b.oncontextmenu=e=>e.preventDefault()});
+const K={ArrowLeft:'l',a:'l',ArrowRight:'r',d:'r',ArrowUp:'u',w:'u',' ':'u'};addEventListener('keydown',e=>{const k=K[e.key];if(k&&run){e.preventDefault();held[k]=true;if(!e.repeat)tap[k]=true}});addEventListener('keyup',e=>{const k=K[e.key];if(k)held[k]=false});
+$('new').onclick=$('again').onclick=e=>{e.target.blur();begin()};$('cont').onclick=e=>{e.target.blur();show('play')};$('menu').onclick=$('menuBtn').onclick=()=>show('start');document.addEventListener('visibilitychange',()=>{if(document.hidden&&run)show('start')});show('start');requestAnimationFrame(loop);
+</script></body></html>

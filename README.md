@@ -7,7 +7,7 @@ The site is built from one list, `data/apps.json`. Change the list, save, and Cl
 |---|---|
 | `lab` | Shown in The Lab, playable in the browser. Needs `play`. |
 | `web` | Shown on the Games page, playable in the browser. Needs `play`. |
-| `play` | Shown on the Games page with a Google Play button. Needs `store` and `policy`. |
+| `play` | Shown on the Games page with a Google Play button. Needs `store` and `policy`. Add `play` as well and it also appears in The Lab under "Try before you buy". |
 | `retired` | Hidden. Its old address sends people to the Games page. Its text and policy are kept. |
 
 Each app also has a `google` note (`paid`, `unpublished` or `deleted`). It is only a record. `unpublished` games can be reworked for The Lab.

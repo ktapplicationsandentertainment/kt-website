@@ -45,10 +45,10 @@ ${a.play ? `<iframe class="game" src="${esc(a.play)}" title="${esc(a.name)}" all
 <div class="prose">${read(f)}</div>${a.policy ? `<p class="small"><a href="/${a.policy}">${esc(a.name)} privacy policy</a></p>` : ''}</article>`, a.status === 'lab' ? '/lab' : '/games-and-apps', a.image);
 }
 // ---- main pages
-const play = by('play'), web = by('web'), lab = by('lab');
+const play = by('play'), web = by('web'), lab = by('lab'), tryable = play.filter(a => a.play);
 page('index', NAME, 'Low-cost Android games with no ads, no subscriptions and no data collection.', `<section class="intro"><h1>Buy it once. Play in peace.</h1><p>Small games and apps with no ads, no subscriptions and no data collection.</p><p class="buttons"><a class="btn" href="/games-and-apps">See the games</a></p></section><h2>Start with one of these</h2>${grid(play.slice(0, 6))}`);
 page('games-and-apps', 'Games and Apps', 'Every KT game and app you can play today.', `<h1>Games and apps</h1><h2>On Google Play</h2>${grid(play)}${web.length ? `<h2>Free in your browser</h2>${grid(web)}` : ''}<h2>Websites</h2><ul class="links"><li><a href="https://history-map-afh.pages.dev/">History Map</a>: political boundaries through history.</li><li><a href="https://inspec-spc.pages.dev/">InSpec SPC</a>: statistical process control tools.</li></ul>`, '/games-and-apps');
-page('lab', 'The Lab', 'New games and apps, free to try in your browser.', `<h1>The Lab</h1><p class="lead">New games and apps get tried out here first, free in your browser. The ones people like most become full Android apps.</p>${lab.length ? grid(lab) : '<p class="empty">Nothing in the Lab yet.</p>'}`, '/lab');
+page('lab', 'The Lab', 'New games and apps, free to try in your browser.', `<h1>The Lab</h1><p class="lead">New games and apps get tried out here first, free in your browser. The ones people like most become full Android apps.</p>${lab.length ? grid(lab) : '<p class="empty">Nothing in the Lab yet.</p>'}${tryable.length ? `<h2>Try before you buy</h2><p>These games are on Google Play. Play them here first.</p>${grid(tryable)}` : ''}`, '/lab');
 page('developer-tools', 'Developer Tools', 'Free image tools that run in your browser.', `<h1>Developer tools</h1><p class="lead">Free image tools. Your files are processed in your browser and never uploaded.</p><ul class="toollist">${tools.map(t => `<li><a href="/${t.slug}">${esc(t.name)}</a><span>${esc(t.card)}</span></li>`).join('')}</ul>`, '/developer-tools');
 for (const t of tools) page(t.slug, t.name, t.card, `<article><h1>${esc(t.name)}</h1><div class="tool">${read(`content/tools/${t.slug}.html`)}</div><div class="prose">${read(`content/tools/${t.slug}.about.html`)}</div></article>`, '/developer-tools');
 page('about', 'About', 'Why KT Applications and Entertainment makes games without ads or tracking.', `<h1>Who we are</h1><div class="prose">${read('content/pages/about.html')}</div>`, '/about');
@@ -72,5 +72,5 @@ for (const [slug, html] of pages) fs.writeFileSync(path.join(OUT, slug + '.html'
 fs.writeFileSync(`${OUT}/_redirects`, [...redirects].map(([a, b]) => `${a} ${b} 302`).join('\n') + '\n');
 fs.writeFileSync(`${OUT}/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${[...pages.keys()].filter(s => s !== '404').map(s => `<url><loc>${SITE}/${s === 'index' ? '' : s}</loc></url>`).join('')}</urlset>`);
 fs.writeFileSync(`${OUT}/robots.txt`, `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
-console.log(`Built ${pages.size} pages: ${play.length} on Google Play, ${web.length} web, ${lab.length} in the Lab, ${by('retired').length} retired. All links OK.`);
+console.log(`Built ${pages.size} pages: ${play.length} on Google Play, ${web.length} web, ${lab.length} in the Lab (plus ${tryable.length} to try before buying), ${by('retired').length} retired. All links OK.`);
 for (const n of notes) console.log('Note: ' + n);

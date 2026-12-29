@@ -1,0 +1,4 @@
+# "no-transform" stops Cloudflare from adding its analytics script to our pages.
+# The privacy policy promises only a total visitor count, so keep this line.
+/*
+  Cache-Control: public, max-age=0, must-revalidate, no-transform

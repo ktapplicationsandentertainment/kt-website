@@ -64,7 +64,7 @@ const redirects = new Map([['/home', '/'], ['/cart', '/'], ['/about-1', '/about'
 // ---- checks
 const ok = h => { const p = h.split(/[?#]/)[0]; return p === '/' || pages.has(p.slice(1)) || redirects.has(p) || fs.existsSync('static' + p); };
 for (const [slug, html] of pages) for (const m of html.matchAll(/(?:href|src)="(\/[^"]*)"/g)) if (!ok(m[1])) errors.push(`/${slug} links to ${m[1]}, which doesn't exist`);
-for (const old of read('data/old-addresses.txt').split('\n').filter(Boolean)) if (!ok(old)) errors.push(`Old address ${old} no longer works`);
+for (const old of read('data/old-addresses.txt').split(/\r?\n/).filter(Boolean)) if (!ok(old)) errors.push(`Old address ${old} no longer works`);
 if (errors.length) { console.error('Not published. Fix these first:\n- ' + errors.join('\n- ')); process.exit(1); }
 // ---- write
 fs.rmSync(OUT, { recursive: true, force: true }); fs.cpSync('static', OUT, { recursive: true });

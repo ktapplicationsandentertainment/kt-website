@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Oscilla</title>
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0;background:#000;color:#fff;font:16px/1.4 system-ui,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+#app{position:relative;max-width:480px;height:100%;margin:auto}canvas{display:block;width:100%;height:100%;touch-action:none;cursor:pointer}
+.hud{position:absolute;pointer-events:none;left:16px;right:16px;top:12px;display:flex;justify-content:space-between;text-shadow:0 0 6px #000}.hud b{font-size:1.25rem;display:block}.hud span{color:#aaa}.hud div:last-child{text-align:right}
+#load{position:absolute;pointer-events:none;left:16px;right:16px;bottom:14px;text-align:center;text-shadow:0 0 6px #000}#load div{height:8px;background:#444;border-radius:4px;overflow:hidden;margin-top:4px}#fill{display:block;height:100%}
+.screen{position:absolute;inset:0;background:#000d;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:24px;overflow:auto}.screen img{width:min(70%,276px)}.screen p{max-width:20rem;margin:0;color:#ccc}[hidden]{display:none!important}
+button{font:700 1.05rem system-ui,sans-serif;min-height:52px;width:min(80%,280px);border:0;border-radius:8px;background:#00e5ff;color:#001a1d;cursor:pointer}button.alt{background:#333;color:#fff}button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#over h2{color:#ff4c4c;font-size:2.6rem;margin:0}ol{margin:0;padding:0;list-style-position:inside;color:#00e676;font-size:1.1rem}h3{margin:0}
+#menuBtn{position:absolute;top:66px;left:16px;width:auto;min-height:44px;padding:0 14px;font-size:.9rem;background:#222c;color:#ccc}
+</style></head><body><div id="app"><canvas id="c" aria-label="Oscilla game board"></canvas>
+<div class="hud"><div><b>Score: <i id="score" style="font-style:normal">0</i></b><span>Best: <i id="best" style="font-style:normal"></i></span></div><div><b>Apex: <i id="apex" style="font-style:normal">3</i></b><span>Best: <i id="bapex" style="font-style:normal"></i></span></div></div>
+<button id="menuBtn" hidden>Pause</button><div id="load"><span id="lt"></span><div><span id="fill"></span></div></div>
+<div class="screen" id="start"><img src="logo.webp" alt="Oscilla"><p>Tap a dot to send out a pulse. Dots of the same color merge into it. Don't let the board fill past 25.</p><button id="new">New game</button><button id="cont" class="alt" hidden>Continue</button><h3>Top scores</h3><ol id="tops"></ol></div>
+<div class="screen" id="over" hidden><h2>Game over</h2><p id="final"></p><button id="again">Play again</button><button id="menu" class="alt">Main menu</button></div></div>
+<script>
+// Browser version of the Android game: same rules, sizes and speeds, on a 1080-wide board.
+const $=i=>document.getElementById(i),cv=$('c'),g=cv.getContext('2d'),W=1080,MAX=25;let H=1800,S=1;
+const COL=['','#00e5ff','#d500f9','#ff1744','#ff9100','#00e676','#ffff00','#ff4081','#2979ff','#76ff03','#ffc400','#f50057','#651fff','#1de9b6','#ffea00'],col=f=>COL[f]||'#ffffff';
+let dots=[],pulses=[],score=0,apex=3,frame=0,run=false,over=false,uid=0,tops=[],bestApex=3;
+try{tops=JSON.parse(localStorage.osc_tops||'[]');bestApex=+localStorage.osc_apex||3}catch(e){}
+const save=()=>{try{localStorage.osc_tops=JSON.stringify(tops);localStorage.osc_apex=bestApex}catch(e){}};
+const rad=f=>60+25*Math.log(f),val=f=>2**(f-1),dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+function size(){const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);if(!r.width)return;cv.width=r.width*d;cv.height=r.height*d;S=cv.width/W;H=cv.height/S;for(const o of dots)o.y=Math.min(o.y,H-60)}
+function spawn(){const f=1+Math.floor(Math.random()*3);dots.push({id:++uid,x:50+Math.random()*(W-100),y:170+Math.random()*(H-340),f,r:rad(f),t:0})}
+function reset(){dots=[];pulses=[];score=0;apex=3;frame=0;over=false;for(let i=0;i<13;i++)spawn();show('play')}
+function step(){if(++frame%120===0){spawn();if(dots.length>MAX)return end()}
+ const gone=new Set,add=new Map;
+ for(const d of dots)if(d.t){const t=dots.find(o=>o.id===d.t);if(t&&!gone.has(t)){const k=Math.max(1,dist(t,d));if(k<25){gone.add(d);add.set(t,(add.get(t)||0)+val(d.f))}else{d.x+=(t.x-d.x)/k*25;d.y+=(t.y-d.y)/k*25}}else d.t=0}
+ for(const[t,v]of add){const n=val(t.f)+v;t.f=Math.floor(Math.log2(n))+1;t.r=rad(t.f);score+=n*10;if(t.f>apex)apex=t.f}
+ dots=dots.filter(d=>!gone.has(d));if(apex>bestApex){bestApex=apex;save()}
+ pulses=pulses.filter(p=>(p.r+=12)<=400);
+ for(const p of pulses)for(const d of dots){if(d.id===p.o||p.hit.has(d.id)||d.t)continue;const k=dist(d,p);if(k<=p.r+d.r&&k>=p.r-d.r){p.hit.add(d.id);if(d.f===p.f)d.t=p.o}}}
+function end(){over=true;if(score>0){tops=[...tops,score].sort((a,b)=>b-a).slice(0,5);save()}$('final').textContent=`Final score: ${score}`;show('over')}
+function show(s){run=s==='play';$('start').hidden=s!=='start';$('over').hidden=s!=='over';$('menuBtn').hidden=!run;$('cont').hidden=!dots.length||over;$('tops').replaceChildren(...(tops.length?tops:['No scores yet']).map(t=>{const l=document.createElement('li');l.textContent=t;if(!tops.length)l.style.listStyle='none';return l}));acc=0}
+function draw(now){g.setTransform(S,0,0,S,0,0);g.fillStyle='#000';g.fillRect(0,0,W,H);g.strokeStyle=`rgba(0,255,65,${.15-.1*Math.cos(now/2500*Math.PI)})`;g.lineWidth=2;g.beginPath();for(let x=0;x<W;x+=120){g.moveTo(x,0);g.lineTo(x,H)}for(let y=0;y<H;y+=120){g.moveTo(0,y);g.lineTo(W,y)}g.stroke();
+ const c=(x,y,r)=>{g.beginPath();g.arc(x,y,r,0,7);g.fill()};
+ for(const d of dots){const k=col(d.f),G=g.createRadialGradient(d.x,d.y,0,d.x,d.y,d.r*1.8);G.addColorStop(0,k);G.addColorStop(.5,k+'4d');G.addColorStop(1,k+'00');g.fillStyle=G;c(d.x,d.y,d.r*1.8);g.fillStyle=k;c(d.x,d.y,d.r*.6);g.fillStyle='#000c';g.font='700 44px system-ui,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(d.f,d.x,d.y+2)}
+ for(const p of pulses){g.beginPath();g.arc(p.x,p.y,p.r,0,7);g.globalAlpha=.8;g.strokeStyle=col(p.f);g.lineWidth=12;g.stroke();g.globalAlpha=.5;g.strokeStyle='#fff';g.lineWidth=4;g.stroke();g.globalAlpha=1}
+ $('score').textContent=score;$('best').textContent=Math.max(tops[0]||0,score);$('apex').textContent=apex;$('bapex').textContent=bestApex;$('lt').textContent=`System load: ${dots.length} / ${MAX}`;$('fill').style.cssText=`width:${Math.min(100,dots.length/MAX*100)}%;background:${dots.length/MAX>.8?'#f33':'#00e5ff'}`}
+let last=0,acc=0;function loop(now){acc+=Math.min(100,now-last);last=now;while(acc>=1000/60){acc-=1000/60;if(run)step()}draw(now);requestAnimationFrame(loop)}
+cv.addEventListener('pointerdown',e=>{if(!run)return;const r=cv.getBoundingClientRect(),p={x:(e.clientX-r.left)/r.width*W,y:(e.clientY-r.top)/r.height*H},d=dots.find(o=>dist(o,p)<=o.r);if(d)pulses.push({o:d.id,x:d.x,y:d.y,f:d.f,r:d.r,hit:new Set})});
+$('new').onclick=$('again').onclick=()=>{size();reset()};$('cont').onclick=()=>show('play');$('menu').onclick=$('menuBtn').onclick=()=>show('start');document.addEventListener('visibilitychange',()=>{if(document.hidden&&run)show('start')});addEventListener('resize',size);size();show('start');requestAnimationFrame(loop);
+</script></body></html>

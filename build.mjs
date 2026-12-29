@@ -60,7 +60,7 @@ page('privacy-policies', 'Privacy Policies', 'Privacy policies for this website 
 page('404', 'Page not found', 'That page is not here.', `<h1>That page isn't here</h1><p class="lead"><a href="/games-and-apps">See the current games</a></p>`);
 
 // ---- redirects for old addresses
-const redirects = new Map([['/home', '/'], ['/cart', '/'], ['/about-1', '/about'], ['/coming-soon', '/lab'], ...by('retired').map(a => ['/' + a.slug, '/games-and-apps'])]);
+const redirects = new Map([['/home', '/'], ['/cart', '/'], ['/about-1', '/about'], ['/coming-soon', '/lab'], ...by('retired').map(a => ['/' + a.slug, a.movedTo ?? '/games-and-apps'])]);
 // ---- checks
 const ok = h => { const p = h.split(/[?#]/)[0]; return p === '/' || pages.has(p.slice(1)) || redirects.has(p) || fs.existsSync('static' + p); };
 for (const [slug, html] of pages) for (const m of html.matchAll(/(?:href|src)="(\/[^"]*)"/g)) if (!ok(m[1])) errors.push(`/${slug} links to ${m[1]}, which doesn't exist`);

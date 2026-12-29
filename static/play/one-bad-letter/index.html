@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>One Bad Letter</title>
+<style>
+:root{--bg:#17122b;--panel:#271f45;--text:#f5f0ff;--soft:#b9aee0;--good:#8df06b;--bad:#ff6b4a}
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{background:var(--bg);color:var(--text);font:16px/1.4 system-ui,"Segoe UI",Roboto,sans-serif}
+#app{max-width:480px;min-height:100%;margin:auto;padding:14px;display:flex;flex-direction:column;gap:10px;text-align:center}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}.top b{font-size:1.25rem}.top span{color:var(--soft)}
+button{font:inherit;font-weight:700;color:var(--text);background:var(--panel);border:2px solid #45397a;border-radius:9px;min-height:44px;padding:0 14px;cursor:pointer}button:hover:enabled{border-color:var(--good)}button:focus-visible{outline:3px solid var(--good);outline-offset:2px}
+#pot{height:clamp(130px,27vh,210px)}#pot img{height:100%;width:auto;max-width:100%;object-fit:contain}#pot.wobble img{animation:w .45s}#pot.boom img{animation:b .35s}
+@keyframes w{25%{transform:rotate(-7deg)}50%{transform:rotate(6deg)}75%{transform:rotate(-3deg)}}@keyframes b{from{transform:scale(.4)}}@media(prefers-reduced-motion:reduce){#pot img{animation:none!important}}
+#word{display:flex;justify-content:center;gap:6px}#word i{font:700 clamp(1.4rem,7.4vw,2.1rem)/1.3 ui-monospace,Consolas,monospace;width:1.15em;border-bottom:3px solid var(--soft)}#word i.miss{color:var(--bad)}
+#msg{min-height:2.8em;margin:0;display:grid;place-items:center}
+.risk{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;font-weight:700}.risk div{height:12px;background:var(--panel);border-radius:9px;overflow:hidden}#bar{display:block;height:100%;background:linear-gradient(90deg,var(--good),#ffd34d 45%,var(--bad));background-size:440px}
+#keys{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}#keys button{padding:0;min-height:46px;font-size:1.1rem}#keys button:disabled{opacity:.45;cursor:default}#keys .hit{background:#2f6b25;border-color:var(--good);opacity:1!important}#keys .no{background:#5a2320;border-color:var(--bad)}
+.row{display:flex;gap:8px;justify-content:center}#go{background:var(--good);border-color:var(--good);color:#12200c;min-width:180px}[hidden]{display:none!important}
+dialog{max-width:380px;background:var(--panel);color:var(--text);border:2px solid #45397a;border-radius:12px;text-align:left}dialog::backdrop{background:#000a}dialog li{margin:.5em 0}small,small a{color:var(--soft)}
+</style></head><body><div id="app">
+<div class="top"><b>Score <span id="score" style="color:inherit">0</span></b><span>Best <span id="best">0</span></span><button id="help">How to play</button></div>
+<div id="pot"><img id="img" src="cauldron.webp" alt="A bubbling cauldron"></div>
+<div id="word" role="img"></div><p id="msg" aria-live="polite"></p>
+<div class="risk"><span>Next miss</span><div><span id="bar"></span></div><span id="pct"></span></div>
+<div id="keys"></div><div class="row"><button id="hint"></button><button id="go" hidden>Play again</button></div></div>
+<dialog id="dlg"><h2>How to play</h2><ol><li>Guess letters to find the hidden word.</li><li>Each letter you reveal is worth a point. Finishing the word earns 5 more.</li><li>Every wrong letter might blow up the cauldron. The risk starts at 2% and climbs by 2% with each miss.</li><li>The risk drops back down when you start a new word. If the pot blows, the game is over.</li><li>You start with one hint and earn another for every three words.</li></ol><p><small>Word list adapted from the <a href="https://www.eff.org/dice" target="_blank" rel="noopener">EFF wordlist</a>, CC BY 3.0 US.</small></p><button id="ok">Got it</button></dialog>
+<script src="words.js"></script><script>
+const $=id=>document.getElementById(id),ABC=[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'];let best=0;try{best=+localStorage.obl_best||0}catch(e){}
+let word,guessed,score,misses,hints,words,state,timer;
+const risk=()=>Math.min(95,2+misses*2);
+for(const c of ABC){const b=document.createElement('button');b.textContent=c;b.id='k'+c;b.onclick=()=>guess(c);$('keys').append(b)}
+function newGame(){clearTimeout(timer);score=0;hints=1;words=0;newWord()}
+function newWord(){const old=word;do word=WORDS[Math.floor(Math.random()*WORDS.length)];while(word===old);guessed=new Set;misses=0;state='play';$('img').src='cauldron.webp';$('img').alt='A bubbling cauldron';$('pot').className='';say(words?'New word. The cauldron has settled.':'Pick a letter.');draw()}
+const say=t=>$('msg').textContent=t;
+function guess(c){if(state!=='play'||guessed.has(c))return;guessed.add(c);$('pot').className='';
+ const n=[...word].filter(x=>x===c).length;
+ if(n){score+=n;if([...word].every(x=>guessed.has(x))){score+=5;words++;state='won';let t='Got it! 5 bonus points.';if(words%3===0){hints++;t+=' You earned a hint.'}say(t);timer=setTimeout(newWord,1600)}else say(n>1?`${n} of those. Nice.`:'Good letter.')}
+ else{const r=risk();misses++;if(Math.random()*100<r){state='lost';$('img').src='explosion.webp';$('img').alt='The cauldron exploded';$('pot').className='boom';say(`BOOM! The word was ${word}. You scored ${score}.`)}else{void $('pot').offsetWidth;$('pot').className='wobble';say(`No ${c}. It wobbled, but it held.`)}}
+ if(score>best){best=score;try{localStorage.obl_best=best}catch(e){}}draw()}
+function draw(){$('score').textContent=score;$('best').textContent=best;const r=risk();$('pct').textContent=r+'%';$('bar').style.width=Math.min(100,r*2.5)+'%';
+ $('word').replaceChildren(...[...word].map(c=>{const i=document.createElement('i'),g=guessed.has(c);i.textContent=g||state==='lost'?c:'\u00a0';if(!g&&state==='lost')i.className='miss';return i}));
+ $('word').setAttribute('aria-label',[...word].map(c=>guessed.has(c)||state==='lost'?c:'blank').join(' '));
+ for(const c of ABC){const b=$('k'+c),g=guessed.has(c);b.disabled=g||state!=='play';b.className=g?(word.includes(c)?'hit':'no'):''}
+ $('hint').textContent=`Hint (${hints})`;$('hint').disabled=!hints||state!=='play';$('hint').hidden=state==='lost';$('go').hidden=state!=='lost'}
+$('hint').onclick=()=>{if(!hints||state!=='play')return;hints--;const l=[...new Set(word)].filter(c=>!guessed.has(c));guess(l[Math.floor(Math.random()*l.length)])};
+$('go').onclick=newGame;$('help').onclick=()=>$('dlg').showModal();$('ok').onclick=()=>$('dlg').close();
+addEventListener('keydown',e=>{if($('dlg').open||e.ctrlKey||e.metaKey||e.altKey)return;const c=e.key.toUpperCase();if(ABC.includes(c))guess(c)});
+newGame();
+</script></body></html>

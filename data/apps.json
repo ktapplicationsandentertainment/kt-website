@@ -1,5 +1,17 @@
 [
   {
+    "slug": "one-bad-letter",
+    "name": "One Bad Letter",
+    "status": "lab",
+    "card": "Guess the word. Every wrong letter makes the cauldron more likely to blow.",
+    "play": "/play/one-bad-letter/",
+    "image": "one-bad-letter.webp",
+    "imageSize": [
+      1200,
+      600
+    ]
+  },
+  {
     "slug": "goblin-cart-rush",
     "name": "Goblin Cart Rush",
     "status": "play",
@@ -47,7 +59,6 @@
     "status": "play",
     "card": "A twin-stick extraction shooter where packing your loot matters.",
     "store": "com.ktapp.stickboundvectorsalvage",
-    "demo": "com.ktapp.stickboundvectorsalvage.demo",
     "policy": "stickbound-vector-salvage-privacy-policy",
     "image": "stickbound-vector-salvage.webp",
     "imageSize": [
@@ -62,7 +73,6 @@
     "status": "play",
     "card": "Stick-figure fighting with 14 fighters and local multiplayer.",
     "store": "com.ktapp.stickboundchampions",
-    "demo": "com.ktapp.stickboundchampions.demo",
     "policy": "stickbound-champions-privacy-policy",
     "image": "stickbound-champions.webp",
     "imageSize": [
@@ -284,10 +294,15 @@
   {
     "slug": "oscilla",
     "name": "Oscilla",
-    "status": "retired",
-    "card": "Oscilla is a premium ad free, strategic puzzle game that challenges players to manage spatial real estate and exponential growth.  With no i",
-    "policy": "oscilla-privacy-policy",
-    "google": "unpublished"
+    "status": "lab",
+    "card": "Tap a dot, send a pulse and merge the matching colors before the board fills up.",
+    "google": "unpublished",
+    "play": "/play/oscilla/",
+    "image": "oscilla.webp",
+    "imageSize": [
+      1200,
+      600
+    ]
   },
   {
     "slug": "shadowbolt-requiem",
@@ -339,7 +354,8 @@
       1024,
       500
     ],
-    "google": "unpublished"
+    "google": "unpublished",
+    "movedTo": "/one-bad-letter"
   },
   {
     "slug": "voidsink",

@@ -2,7 +2,8 @@
 Read README.md first. Run `npm run build` before every commit; it checks all links.
 
 - Never delete or rename a file in `content/policies/`. Google Play listings link to those addresses.
-- The site's own privacy policy says it uses no analytics or tracking. Don't add any without asking the owner and updating that policy.
+- The site's own privacy policy says the only thing tracked is a total number of visitors. Don't track anything else, and don't add accounts.
+- Don't list SecondGuessBot here. The owner wants it kept separate.
 - No paid services, servers, logins or databases. Everything must keep working if ignored for a year.
 - Don't edit `dist/`; it is rebuilt every time.
 - No ads, ever, in the site, The Lab or any app. The owner tried them and won't do it again.

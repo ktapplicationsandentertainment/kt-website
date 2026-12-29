@@ -1,0 +1,11 @@
+{
+  // Tells Cloudflare how to publish the site. The name must match the Worker in the dashboard.
+  "name": "kt-website",
+  "compatibility_date": "2026-12-01",
+  "build": { "command": "npm run build" },
+  "assets": {
+    "directory": "./dist",
+    // Show our own "page not found" page for addresses that don't exist.
+    "not_found_handling": "404-page"
+  }
+}

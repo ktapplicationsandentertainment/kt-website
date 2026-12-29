@@ -1,6 +1,6 @@
 # KT Applications and Entertainment website
 
-The site is built from one list, `data/apps.json`. Change the list, save, and Cloudflare Pages publishes it.
+The site is built from one list, `data/apps.json`. Change the list, save, and Cloudflare publishes it.
 
 ## App statuses
 | Status | What happens |
@@ -22,5 +22,5 @@ Each app also has a `google` note (`paid`, `unpublished` or `deleted`). It is on
 
 The build stops, and the live site stays as it was, if two apps share a store link, a link inside the site goes nowhere, or an old address stops working.
 
-## Cloudflare Pages settings
-Build command `npm run build`, output folder `dist`.
+## Cloudflare settings
+The site is a Cloudflare Worker named `kt-website`, and every push to `main` publishes it. `wrangler.jsonc` holds its settings: build command `npm run build`, output folder `dist`.

@@ -143,7 +143,7 @@
     "slug": "upjumper",
     "name": "UpJumper",
     "status": "play",
-    "card": "Seven levels of ladders and boulders in 1980s Kaypro style.",
+    "card": "Fourteen levels of ladders and boulders in 1980s Kaypro style.",
     "play": "/play/upjumper/",
     "store": "com.ktapp.upjumper",
     "policy": "upjumper-privacy-policy",
@@ -417,7 +417,7 @@
     "slug": "rainbow-dream",
     "name": "Rainbow Dream",
     "status": "retired",
-    "card": "Explore your creativity through algorithmic design. Rainbow Dream is a generative art and drawing application that allows users to create un",
+    "card": "Explore your creativity through algorithmic design with a generative art and drawing app.",
     "policy": "rainbow-dream-privacy-policy",
     "image": "rainbow-dream.webp",
     "imageSize": [

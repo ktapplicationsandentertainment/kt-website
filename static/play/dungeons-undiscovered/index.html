@@ -14,7 +14,7 @@ html, body { margin: 0; height: 100%; background: #000; overflow: hidden }
 <div id="game"></div>
 <div id="loading" role="status">Loading Dungeons Undiscovered…</div>
 <script>
-window.failed = () => { const l = document.getElementById('loading'); if (l) l.textContent = 'This game could not start. Please update your browser and try again.' };
+window.failed = () => { const l = document.getElementById('loading'); if (l) l.textContent = 'This game could not start. Please reload the page, or try a newer browser.' };
 addEventListener('error', failed); addEventListener('unhandledrejection', failed);
 </script>
 <script src="game.js"></script>

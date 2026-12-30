@@ -41,7 +41,7 @@ for (const a of apps) {
   const f = `content/apps/${a.slug}.html`;
   if (!fs.existsSync(f)) { errors.push(`${a.name}: missing ${f}`); continue; }
   page(a.slug, a.name, a.card, `<article><h1>${esc(a.name)}</h1>${buttons ? `<p class="buttons">${buttons}</p>` : ''}
-${a.play ? `<iframe class="game" src="${esc(a.play)}" title="${esc(a.name)}" allow="autoplay; fullscreen"></iframe><p><a href="${esc(a.play)}">Open the game in its own tab</a></p>` : a.image ? `<img class="hero" src="/img/${a.image}" alt="${esc(a.name)} artwork" width="${a.imageSize?.[0]}" height="${a.imageSize?.[1]}">` : ''}
+${a.play ? `<iframe class="game" src="${esc(a.play)}" title="${esc(a.name)}" allow="autoplay; fullscreen" loading="lazy"></iframe><p class="buttons play-touch"><a class="btn" href="${esc(a.play)}">Play now, full screen</a></p><p class="play-frame"><a href="${esc(a.play)}">Open the game on its own page</a></p>` : a.image ? `<img class="hero" src="/img/${a.image}" alt="${esc(a.name)} artwork" width="${a.imageSize?.[0]}" height="${a.imageSize?.[1]}">` : ''}
 <div class="prose">${read(f)}</div>${a.policy ? `<p class="small"><a href="/${a.policy}">${esc(a.name)} privacy policy</a></p>` : ''}</article>`, a.status === 'lab' ? '/lab' : '/games-and-apps', a.image);
 }
 // ---- main pages

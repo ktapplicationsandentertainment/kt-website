@@ -1,0 +1,101 @@
+id,name,level,hpMin,hpMax,dmgMin,dmgMax,xp
+brown_bat,Brown Bat,1,2,4,1,2,5
+giant_rat,Giant Rat,1,3,5,1,2,5
+wild_dog,Wild Dog,2,5,8,2,3,10
+kobold,Kobold,2,6,9,2,3,10
+giant_centipede,Giant Centipede,3,8,13,3,5,15
+goblin,Goblin,3,9,14,4,5,15
+skeleton,Skeleton,4,11,18,5,6,20
+orc,Orc,4,12,19,5,7,20
+zombie,Zombie,5,15,24,6,8,25
+hobgoblin,Hobgoblin,5,16,25,6,8,25
+wolf,Wolf,6,18,29,7,9,30
+orc_fighter,Orc Fighter,6,19,30,8,10,30
+ghoul,Ghoul,7,22,35,9,11,35
+goblin_shaman,Goblin Shaman,7,23,36,9,12,35
+harpy,Harpy,8,26,41,10,13,40
+orc_captain,Orc Captain,8,27,42,11,14,40
+giant_spider,Giant Spider,9,30,47,12,15,45
+bugbear,Bugbear,9,31,48,13,16,45
+wight,Wight,10,34,53,14,17,50
+ogre,Ogre,10,35,54,14,18,50
+gargoyle,Gargoyle,11,39,60,15,19,55
+ogre_bruiser,Ogre Bruiser,11,40,61,16,20,55
+shadow,Shadow,12,44,67,17,21,60
+troll,Troll,12,45,68,18,22,60
+wraith,Wraith,13,49,74,19,23,65
+minotaur,Minotaur,13,50,75,20,24,65
+spectre,Spectre,14,54,81,21,25,70
+manticore,Manticore,14,55,82,22,26,70
+mummy,Mummy,15,59,88,23,28,75
+hill_giant,Hill Giant,15,60,89,24,29,75
+hell_hound,Hell Hound,16,64,95,25,30,80
+wyvern,Wyvern,16,65,96,26,31,80
+fire_beetle,Fire Beetle,17,69,102,27,33,85
+griffon,Griffon,17,70,103,28,34,85
+basilisk,Basilisk,18,74,109,29,35,90
+chimera,Chimera,18,75,110,30,36,90
+medusa,Medusa,19,80,117,31,37,95
+cyclops,Cyclops,19,81,118,32,38,95
+vampire_spawn,Vampire Spawn,20,86,125,33,40,100
+stone_giant,Stone Giant,20,87,126,34,41,100
+orc_chief,Orc Chief,21,92,133,36,43,105
+fire_elemental,Fire Elemental,21,93,134,37,44,105
+earth_elemental,Earth Elemental,22,98,141,38,45,110
+frost_giant,Frost Giant,22,99,142,39,46,110
+water_elemental,Water Elemental,23,104,149,41,48,115
+air_elemental,Air Elemental,23,105,150,42,49,115
+flesh_golem,Flesh Golem,24,110,157,44,51,120
+troll_king,Troll King,24,111,158,45,52,120
+clay_golem,Clay Golem,25,116,165,47,54,125
+fire_giant,Fire Giant,25,117,166,48,55,125
+stone_golem,Stone Golem,26,122,173,50,57,130
+vampire,Vampire,26,123,174,51,58,130
+iron_golem,Iron Golem,27,129,182,53,60,135
+cloud_giant,Cloud Giant,27,130,183,54,61,135
+bone_golem,Bone Golem,28,136,191,56,63,140
+behemoth,Behemoth,28,137,192,57,64,140
+storm_giant,Storm Giant,29,143,200,59,66,145
+lich,Lich,29,144,201,60,67,145
+dread_knight,Dread Knight,30,150,209,62,69,150
+hydra_3,3-Headed Hydra,30,151,210,63,70,150
+hydra_5,5-Headed Hydra,31,158,219,65,72,155
+elder_gargoyle,Elder Gargoyle,32,165,228,68,75,160
+arch_lich,Arch-Lich,33,172,237,70,78,165
+lesser_demon,Lesser Demon,34,179,246,73,81,170
+dragon_whelp,Dragon Whelp,35,186,255,76,84,175
+demon_warrior,Demon Warrior,36,194,265,79,87,180
+young_dragon,Young Dragon,37,202,275,82,90,185
+demon_commander,Demon Commander,38,210,285,85,93,190
+adult_dragon,Adult Dragon,39,218,295,88,96,195
+pit_fiend,Pit Fiend,40,226,305,91,99,200
+elder_dragon,Elder Dragon,41,235,316,94,103,205
+balor,Balor,42,244,327,98,107,210
+ancient_dragon,Ancient Dragon,43,253,338,101,110,215
+archdemon,Archdemon,44,262,349,105,114,220
+shadow_dragon,Shadow Dragon,45,271,360,108,118,225
+void_walker,Void Walker,46,281,372,112,122,230
+void_knight,Void Knight,47,291,384,116,126,235
+void_lord,Void Lord,48,301,396,120,130,240
+astral_stalker,Astral Stalker,49,311,408,124,134,245
+astral_behemoth,Astral Behemoth,50,321,420,128,138,250
+celestial_guardian,Celestial Guardian,51,332,433,132,143,255
+fallen_angel,Fallen Angel,52,343,446,136,147,260
+abyssal_horror,Abyssal Horror,53,354,459,140,152,265
+chaos_spawn,Chaos Spawn,54,365,472,145,157,270
+chaos_lord,Chaos Lord,55,376,485,149,161,275
+titan_scout,Titan Scout,56,388,499,154,166,280
+titan_warrior,Titan Warrior,57,400,513,158,171,285
+titan_lord,Titan Lord,58,412,527,163,176,290
+demigod_avatar,Demigod Avatar,59,424,541,168,181,295
+forgotten_king,Forgotten King,60,436,555,173,186,300
+primordial_beast,Primordial Beast,61,449,570,178,191,305
+primordial_elemental,Primordial Elemental,62,462,585,183,196,310
+time_weaver,Time Weaver,63,475,600,188,202,315
+space_bender,Space Bender,64,488,615,193,207,320
+reality_shatterer,Reality Shatterer,65,501,630,198,213,325
+cosmic_devourer,Cosmic Devourer,66,515,646,204,219,330
+stellar_dragon,Stellar Dragon,67,529,662,209,225,335
+galaxy_serpent,Galaxy Serpent,68,543,678,215,231,340
+universal_mind,Universal Mind,69,557,694,221,237,345
+arbithrax_the_grand,Arbithrax The Grand,70,600,750,250,280,10000

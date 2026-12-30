@@ -115,6 +115,7 @@
     "name": "Dungeons Undiscovered",
     "status": "play",
     "card": "A 70-level first-person dungeon crawl in green-on-black ASCII.",
+    "play": "/play/dungeons-undiscovered/",
     "store": "com.dungeonsundiscovered",
     "policy": "dungeons-undiscovered-privacy-policy",
     "image": "dungeons-undiscovered.webp",

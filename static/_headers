@@ -2,3 +2,15 @@
 # The privacy policy promises only a total visitor count, so keep this line.
 /*
   Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+# "no-transform" also turns off compression, so leave it off files that aren't pages.
+/*.js
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate
+/*.css
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate
+# Game engine files are named by their contents, so browsers can keep them.
+/*.wasm
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable

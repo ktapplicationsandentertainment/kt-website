@@ -59,6 +59,8 @@
     "status": "play",
     "card": "A twin-stick extraction shooter where packing your loot matters.",
     "store": "com.ktapp.stickboundvectorsalvage",
+    "play": "/play/stickbound-vector-salvage/",
+    "wide": true,
     "policy": "stickbound-vector-salvage-privacy-policy",
     "image": "stickbound-vector-salvage.webp",
     "imageSize": [

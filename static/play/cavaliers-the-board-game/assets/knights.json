@@ -1,0 +1,1863 @@
+[
+ {
+  "id": 1,
+  "name": "Captain of the Guard",
+  "shortName": "Guard Capt.",
+  "house": "teutonia",
+  "starter": true,
+  "cost": {
+   "reputation": 2,
+   "gold": 2
+  },
+  "stats": {
+   "CROWN": {
+    "attack": 6,
+    "defense": 6
+   },
+   "SWORDS": {
+    "attack": 2,
+    "defense": 4
+   },
+   "HEART": {
+    "attack": 4,
+    "defense": 5
+   }
+  },
+  "text": "",
+  "effects": [],
+  "art": "knight_001.png"
+ },
+ {
+  "id": 2,
+  "name": "Master at Arms",
+  "shortName": "Master",
+  "house": "italia",
+  "starter": true,
+  "cost": {
+   "reputation": 2,
+   "gold": 2
+  },
+  "stats": {
+   "CROWN": {
+    "attack": 6,
+    "defense": 6
+   },
+   "SWORDS": {
+    "attack": 4,
+    "defense": 5
+   },
+   "HEART": {
+    "attack": 2,
+    "defense": 4
+   }
+  },
+  "text": "",
+  "effects": [],
+  "art": "knight_002.png"
+ },
+ {
+  "id": 3,
+  "name": "Sergeant at Arms",
+  "shortName": "Sergeant",
+  "house": "iberia",
+  "starter": true,
+  "cost": {
+   "reputation": 2,
+   "gold": 2
+  },
+  "stats": {
+   "CROWN": {
+    "attack": 4,
+    "defense": 5
+   },
+   "SWORDS": {
+    "attack": 6,
+    "defense": 6
+   },
+   "HEART": {
+    "attack": 2,
+    "defense": 4
+   }
+  },
+  "text": "",
+  "effects": [],
+  "art": "knight_003.png"
+ },
+ {
+  "id": 4,
+  "name": "Standard Bearer",
+  "shortName": "Bearer",
+  "house": "albion",
+  "starter": true,
+  "cost": {
+   "reputation": 2,
+   "gold": 2
+  },
+  "stats": {
+   "CROWN": {
+    "attack": 2,
+    "defense": 4
+   },
+   "SWORDS": {
+    "attack": 6,
+    "defense": 6
+   },
+   "HEART": {
+    "attack": 4,
+    "defense": 5
+   }
+  },
+  "text": "",
+  "effects": [],
+  "art": "knight_004.png"
+ },
+ {
+  "id": 5,
+  "name": "Castellan",
+  "shortName": "Castellan",
+  "house": "francia",
+  "starter": true,
+  "cost": {
+   "reputation": 2,
+   "gold": 2
+  },
+  "stats": {
+   "CROWN": {
+    "attack": 4,
+    "defense": 5
+   },
+   "SWORDS": {
+    "attack": 2,
+    "defense": 4
+   },
+   "HEART": {
+    "attack": 6,
+    "defense": 6
+   }
+  },
+  "text": "",
+  "effects": [],
+  "art": "knight_005.png"
+ },
+ {
+  "id": 6,
+  "name": "Watch Captain",
+  "shortName": "Watch Capt.",
+  "house": "nordland",
+  "starter": true,
+  "cost": {
+   "reputation": 2,
+   "gold": 2
+  },
+  "stats": {
+   "CROWN": {
+    "attack": 2,
+    "defense": 4
+   },
+   "SWORDS": {
+    "attack": 4,
+    "defense": 5
+   },
+   "HEART": {
+    "attack": 6,
+    "defense": 6
+   }
+  },
+  "text": "",
+  "effects": [],
+  "art": "knight_006.png"
+ },
+ {
+  "id": 7,
+  "name": "Werner von Urslingen",
+  "shortName": "Werner",
+  "house": "teutonia",
+  "starter": false,
+  "cost": {
+   "reputation": 3,
+   "gold": 3
+  },
+  "stats": {
+   "CROWN": {
+    "attack": 6,
+    "defense": 6
+   },
+   "SWORDS": {
+    "attack": 4,
+    "defense": 5
+   },
+   "HEART": {
+    "attack": 4,
+    "defense": 5
+   }
+  },
+  "text": "When this knight is not Unhorsed at The Lists, gain 1 reputation.",
+  "effects": [
+   {
+    "trigger": "LISTS_NOT_UNHORSED",
+    "effect": "GAIN",
+    "reputation": 1
+   }
+  ],
+  "art": "knight_007.png"
+ },
+ {
+  "id": 8,
+  "name": "Konrad von Landau",
+  "shortName": "Konrad",
+  "house": "teutonia",
+  "starter": false,
+  "cost": {
+   "reputation": 3,
+   "gold": 3
+  },
+  "stats": {
+   "CROWN": {
+    "attack": 6,
+    "defense": 6
+   },
+   "SWORDS": {
+    "attack": 4,
+    "defense": 5
+   },
+   "HEART": {
+    "attack": 4,
+    "defense": 5
+   }
+  },
+  "text": "If this knight is not Unhorsed at The Lists, he may immediately re-deploy to The Faire (once per tournament).",
+  "effects": [
+   {
+    "trigger": "LISTS_NOT_UNHORSED",
+    "effect": "MAY_REDEPLOY_TO_FAIRE",
+    "limit": "ONCE_PER_TOURNAMENT"
+   }
+  ],
+  "art": "knight_008.png"
+ },
+ {
+  "id": 9,
+  "name": "Oswald von Wolkenstein",
+  "shortName": "Oswald",
+  "house": "teutonia",
+  "starter": false,
+  "cost": {
+   "reputation": 3,
+   "gold": 1
+  },
+  "stats": {
+   "CROWN": {
+    "attack": 6,
+    "defense": 6
+   },
+   "SWORDS": {
+    "attack": 4,
+    "defense": 5
+   },
+   "HEART": {
+    "attack": 4,
+    "defense": 5
+   }
+  },
+  "text": "When this knight is deployed to The Faire, gain 1 gold.",
+  "effects": [
+   {
+    "trigger": "DEPLOYED_TO_FAIRE",
+    "effect": "GAIN",
+    "gold": 1
+   }
+  ],
+  "art": "knight_009.png"
+ },
+ {
+  "id": 10,
+  "name": "Ulrich von Liechtenstein",
+  "shortName": "Ulrich",
+  "house": "teutonia",
+  "starter": false,
+  "cost": {
+   "reputation": 4,
+   "gold": 4
+  },
+  "stats": {
+   "CROWN": {
+    "attack": 6,
+    "defense": 6
+   },
+   "SWORDS": {
+    "attack": 6,
+    "defense": 6
+   },
+   "HEART": {
+    "attack": 4,
+    "defense": 5
+   }
+  },
+  "text": "When this knight is deployed to The Melee, gain 1 gold for each knight you have in The Melee, including this one.",
+  "effects": [
+   {
+    "trigger": "DEPLOYED_TO_MELEE",
+    "effect": "GAIN_PER_OWN_KNIGHT_IN_MELEE",
+    "gold": 1
+   }
+  ],
+  "art": "knight_010.png"
+ },
+ {
+  "id": 11,
+  "name": "Hartmann von Aue",
+  "shortName": "Hartmann",
+  "house": "teutonia",
+  "starter": false,
+  "cost": {
+   "reputation": 4,
+   "gold": 2
+  },
+  "stats": {
+   "CROWN": {
+    "attack": 6,
+    "defense": 6
+   },
+   "SWORDS": {
+    "attack": 4,
+    "defense": 5
+   },
+   "HEART": {
+    "attack": 6,
+    "defense": 6
+   }
+  },
+  "text": "If this knight is not Unhorsed at The Lists, he may immediately re-deploy to The Lists and face an NPC knight (once per tournament).",
+  "effects": [
+   {
+    "trigger": "LISTS_NOT_UNHORSED",
+    "effect": "MAY_REDEPLOY_TO_LISTS_VS_NPC",
+    "limit": "ONCE_PER_TOURNAMENT"
+   }
+  ],
+  "art": "knight_011.png"
+ },
+ {
+  "id": 12,
+  "name": "Friedrich von Hausen",
+  "shortName": "Friedrich",
+  "house": "teutonia",
+  "starter": false,
+  "cost": {
+   "reputation": 5,
+   "gold": 5
+  },
+  "stats": {
+   "CROWN": {
+    "attack": 8,
+    "defense": 7
+   },
+   "SWORDS": {
+    "attack": 4,
+    "defense": 5
+   },
+   "HEART": {
+    "attack": 6,
+    "defense": 6
+   }
+  },
+  "text": "The Ransom cost of this knight is 2 gold.",
+  "effects": [
+   {
+    "trigger": "PASSIVE",
+    "effect": "RANSOM_COST",
+    "gold": 2
+   }
+  ],
+  "art": "knight_012.png"
+ },
+ {
+  "id": 13,
+  "name": "Götz von Berlichingen",
+  "shortName": "Götz",
+  "house": "teutonia",
+  "starter": false,
+  "cost": {
+   "reputation": 5,
+   "gold": 3
+  },
+  "stats": {
+   "CROWN": {
+    "attack": 8,
+    "defense": 7
+   },
+   "SWORDS": {
+    "attack": 4,
+    "defense": 5
+   },
+   "HEART": {
+    "attack": 6,
+    "defense": 6
+   }
+  },
+  "text": "When drawn: draw 1 extra knight and immediately deploy it to The Lists. Choose an ability card as usual.",
+  "effects": [
+   {
+    "trigger": "DRAWN",
+    "effect": "DRAW_AND_DEPLOY",
+    "count": 1,
+    "location": "LISTS"
+   }
+  ],
+  "art": "knight_013.png"
+ },
+ {
+  "id": 14,
+  "name": "Alaric the Wayfarer",
+  "shortName": "Alaric",
+  "house": null,
+  "starter": false,
+  "cost": {
+   "reputation": 5,
+   "gold": 4
+  },
+  "stats": {
+   "CROWN": {
+    "attack": 8,
+    "defense": 7
+   },
+   "SWORDS": {
+    "attack": 6,
+    "defense": 6
+   },
+   "HEART": {
+    "attack": 4,
+    "defense": 5
+   }
+  },
+  "text": "If this knight is deployed to The Melee, deploy him to The Faire after The Melee resolves.",
+  "effects": [
+   {
+    "trigger": "MELEE_RESOLVED",
+    "effect": "REDEPLOY_TO_FAIRE"
+   }
+  ],
+  "art": "knight_014.png"
+ },
+ {
+  "id": 15,
+  "name": "Ysolde Farsight",
+  "shortName": "Ysolde",
+  "house": null,
+  "starter": false,
+  "cost": {
+   "reputation": 5,
+   "gold": 5
+  },
+  "stats": {
+   "CROWN": {
+    "attack": 8,
+    "defense": 7
+   },
+   "SWORDS": {
+    "attack": 4,
+    "defense": 5
+   },
+   "HEART": {
+    "attack": 6,
+    "defense": 6
+   }
+  },
+  "text": "When drawn: draw 1 extra knight and immediately deploy it to The Melee. Choose an ability card as usual.",
+  "effects": [
+   {
+    "trigger": "DRAWN",
+    "effect": "DRAW_AND_DEPLOY",
+    "count": 1,
+    "location": "MELEE"
+   }
+  ],
+  "art": "knight_015.png"
+ },
+ {
+  "id": 16,
+  "name": "Facino Cane",
+  "shortName": "Facino",
+  "house": "italia",
+  "starter": false,
+  "cost": {
+   "reputation": 3,
+   "gold": 3
+  },
+  "stats": {
+   "CROWN": {
+    "attack": 6,
+    "defense": 6
+   },
+   "SWORDS": {
+    "attack": 4,
+    "defense": 5
+   },
+   "HEART": {
+    "attack": 4,
+    "defense": 5
+   }
+  },
+  "text": "When this knight loses at The Lists, gain 1 gold.",
+  "effects": [
+   {
+    "trigger": "LISTS_LOST",
+    "effect": "GAIN",
+    "gold": 1
+   }
+  ],
+  "art": "knight_016.png"
+ },
+ {
+  "id": 17,
+  "name": "Uguccione della Faggiuola",
+  "shortName": "Uguccione",
+  "house": "italia",
+  "starter": false,
+  "cost": {
+   "reputation": 3,
+   "gold": 2
+  },
+  "stats": {
+   "CROWN": {
+    "attack": 4,
+    "defense": 5
+   },
+   "SWORDS": {
+    "attack": 6,
+    "defense": 6
+   },
+   "HEART": {
+    "attack": 4,
+    "defense": 5
+   }
+  },
+  "text": "Whenever this knight gains gold or reputation, you may take the same amount of the other instead.",
+  "effects": [
+   {
+    "trigger": "SELF_GAINS_CURRENCY",
+    "effect": "MAY_SWAP_CURRENCY"
+   }
+  ],
+  "art": "knight_017.png"
+ },
+ {
+  "id": 18,
+  "name": "Luchino dal Verme",
+  "shortName": "Luchino",
+  "house": "italia",
+  "starter": false,
+  "cost": {
+   "reputation": 3,
+   "gold": 1
+  },
+  "stats": {
+   "CROWN": {
+    "attack": 4,
+    "defense": 5
+   },
+   "SWORDS": {
+    "attack": 4,
+    "defense": 5
+   },
+   "HEART": {
+    "attack": 6,
+    "defense": 6
+   }
+  },
+  "text": "When this knight is deployed to The Faire, gain 1 reputation.",
+  "effects": [
+   {
+    "trigger": "DEPLOYED_TO_FAIRE",
+    "effect": "GAIN",
+    "reputation": 1
+   }
+  ],
+  "art": "knight_018.png"
+ },
+ {
+  "id": 19,
+  "name": "Castruccio Castracani",
+  "shortName": "Castruccio",
+  "house": "italia",
+  "starter": false,
+  "cost": {
+   "reputation": 4,
+   "gold": 4
+  },
+  "stats": {
+   "CROWN": {
+    "attack": 6,
+    "defense": 6
+   },
+   "SWORDS": {
+    "attack": 6,
+    "defense": 6
+   },
+   "HEART": {
+    "attack": 4,
+    "defense": 5
+   }
+  },
+  "text": "While this knight is at The Faire, Persuade costs you 1 less gold for each Italia knight you own, including this one.",
+  "effects": [
+   {
+    "trigger": "AT_FAIRE",
+    "effect": "PERSUADE_GOLD_DISCOUNT_PER_OWNED_HOUSE_KNIGHT",
+    "gold": 1,
+    "house": "italia"
+   }
+  ],
+  "art": "knight_019.png"
+ },
+ {
+  "id": 20,
+  "name": "Guidoriccio da Fogliano",
+  "shortName": "Fogliano",
+  "house": "italia",
+  "starter": false,
+  "cost": {
+   "reputation": 4,
+   "gold": 2
+  },
+  "stats": {
+   "CROWN": {
+    "attack": 4,
+    "defense": 5
+   },
+   "SWORDS": {
+    "attack": 6,
+    "defense": 6
+   },
+   "HEART": {
+    "attack": 6,
+    "defense": 6
+   }
+  },
+  "text": "If this knight is deployed to The Faire, he may take the Ransom action in addition to his regular action.",
+  "effects": [
+   {
+    "trigger": "AT_FAIRE",
+    "effect": "EXTRA_RANSOM_ACTION"
+   }
+  ],
+  "art": "knight_020.png"
+ },
+ {
+  "id": 21,
+  "name": "Alberico da Barbiano",
+  "shortName": "Alberico",
+  "house": "italia",
+  "starter": false,
+  "cost": {
+   "reputation": 5,
+   "gold": 5
+  },
+  "stats": {
+   "CROWN": {
+    "attack": 8,
+    "defense": 7
+   },
+   "SWORDS": {
+    "attack": 6,
+    "defense": 6
+   },
+   "HEART": {
+    "attack": 4,
+    "defense": 5
+   }
+  },
+  "text": "When this knight is Defeated at The Lists, gain 2 gold.",
+  "effects": [
+   {
+    "trigger": "LISTS_DEFEATED",
+    "effect": "GAIN",
+    "gold": 2
+   }
+  ],
+  "art": "knight_021.png"
+ },
+ {
+  "id": 22,
+  "name": "Jacopo dal Verme",
+  "shortName": "Jacopo",
+  "house": "italia",
+  "starter": false,
+  "cost": {
+   "reputation": 5,
+   "gold": 3
+  },
+  "stats": {
+   "CROWN": {
+    "attack": 8,
+    "defense": 7
+   },
+   "SWORDS": {
+    "attack": 4,
+    "defense": 5
+   },
+   "HEART": {
+    "attack": 6,
+    "defense": 6
+   }
+  },
+  "text": "When drawn: draw 2 extra knights, then discard 2 knights.",
+  "effects": [
+   {
+    "trigger": "DRAWN",
+    "effect": "DRAW_THEN_DISCARD",
+    "draw": 2,
+    "discard": 2
+   }
+  ],
+  "art": "knight_022.png"
+ },
+ {
+  "id": 23,
+  "name": "Marcus Ironwill",
+  "shortName": "Marcus",
+  "house": null,
+  "starter": false,
+  "cost": {
+   "reputation": 5,
+   "gold": 4
+  },
+  "stats": {
+   "CROWN": {
+    "attack": 6,
+    "defense": 6
+   },
+   "SWORDS": {
+    "attack": 8,
+    "defense": 7
+   },
+   "HEART": {
+    "attack": 4,
+    "defense": 5
+   }
+  },
+  "text": "When drawn: draw 1 extra knight and immediately deploy it to The Faire.",
+  "effects": [
+   {
+    "trigger": "DRAWN",
+    "effect": "DRAW_AND_DEPLOY",
+    "count": 1,
+    "location": "FAIRE"
+   }
+  ],
+  "art": "knight_023.png"
+ },
+ {
+  "id": 24,
+  "name": "Brother Aldous the Almoner",
+  "shortName": "Aldous",
+  "house": null,
+  "starter": false,
+  "cost": {
+   "reputation": 5,
+   "gold": 3
+  },
+  "stats": {
+   "CROWN": {
+    "attack": 6,
+    "defense": 6
+   },
+   "SWORDS": {
+    "attack": 4,
+    "defense": 5
+   },
+   "HEART": {
+    "attack": 8,
+    "defense": 7
+   }
+  },
+  "text": "While this knight is at The Faire, your actions cost 1 less gold.",
+  "effects": [
+   {
+    "trigger": "AT_FAIRE",
+    "effect": "ACTION_GOLD_DISCOUNT",
+    "gold": 1
+   }
+  ],
+  "art": "knight_024.png"
+ },
+ {
+  "id": 25,
+  "name": "Juan Alonso Pérez de Guzmán",
+  "shortName": "Juan Alonso",
+  "house": "iberia",
+  "starter": false,
+  "cost": {
+   "reputation": 3,
+   "gold": 3
+  },
+  "stats": {
+   "CROWN": {
+    "attack": 4,
+    "defense": 5
+   },
+   "SWORDS": {
+    "attack": 6,
+    "defense": 6
+   },
+   "HEART": {
+    "attack": 4,
+    "defense": 5
+   }
+  },
+  "text": "When this knight is not Unhorsed at The Lists, gain 1 reputation.",
+  "effects": [
+   {
+    "trigger": "LISTS_NOT_UNHORSED",
+    "effect": "GAIN",
+    "reputation": 1
+   }
+  ],
+  "art": "knight_025.png"
+ },
+ {
+  "id": 26,
+  "name": "Bernat de Cabrera",
+  "shortName": "Cabrera",
+  "house": "iberia",
+  "starter": false,
+  "cost": {
+   "reputation": 3,
+   "gold": 3
+  },
+  "stats": {
+   "CROWN": {
+    "attack": 4,
+    "defense": 5
+   },
+   "SWORDS": {
+    "attack": 6,
+    "defense": 6
+   },
+   "HEART": {
+    "attack": 4,
+    "defense": 5
+   }
+  },
+  "text": "When this knight is deployed to The Melee, gain 1 gold.",
+  "effects": [
+   {
+    "trigger": "DEPLOYED_TO_MELEE",
+    "effect": "GAIN",
+    "gold": 1
+   }
+  ],
+  "art": "knight_026.png"
+ },
+ {
+  "id": 27,
+  "name": "Pedro Fernández de Castro",
+  "shortName": "Pedro",
+  "house": "iberia",
+  "starter": false,
+  "cost": {
+   "reputation": 3,
+   "gold": 2
+  },
+  "stats": {
+   "CROWN": {
+    "attack": 4,
+    "defense": 5
+   },
+   "SWORDS": {
+    "attack": 6,
+    "defense": 6
+   },
+   "HEART": {
+    "attack": 4,
+    "defense": 5
+   }
+  },
+  "text": "When this knight is deployed to The Faire, gain 1 gold.",
+  "effects": [
+   {
+    "trigger": "DEPLOYED_TO_FAIRE",
+    "effect": "GAIN",
+    "gold": 1
+   }
+  ],
+  "art": "knight_027.png"
+ },
+ {
+  "id": 28,
+  "name": "Garci Lasso de la Vega",
+  "shortName": "Garci Lasso",
+  "house": "iberia",
+  "starter": false,
+  "cost": {
+   "reputation": 4,
+   "gold": 4
+  },
+  "stats": {
+   "CROWN": {
+    "attack": 6,
+    "defense": 6
+   },
+   "SWORDS": {
+    "attack": 6,
+    "defense": 6
+   },
+   "HEART": {
+    "attack": 4,
+    "defense": 5
+   }
+  },
+  "text": "The Ransom cost of this knight is 2 gold.",
+  "effects": [
+   {
+    "trigger": "PASSIVE",
+    "effect": "RANSOM_COST",
+    "gold": 2
+   }
+  ],
+  "art": "knight_028.png"
+ },
+ {
+  "id": 29,
+  "name": "Juan Fernández de Heredia",
+  "shortName": "Heredia",
+  "house": "iberia",
+  "starter": false,
+  "cost": {
+   "reputation": 4,
+   "gold": 2
+  },
+  "stats": {
+   "CROWN": {
+    "attack": 4,
+    "defense": 5
+   },
+   "SWORDS": {
+    "attack": 6,
+    "defense": 6
+   },
+   "HEART": {
+    "attack": 6,
+    "defense": 6
+   }
+  },
+  "text": "If this knight is not Unhorsed at The Lists, he may immediately re-deploy to The Lists and face an NPC knight (once per tournament).",
+  "effects": [
+   {
+    "trigger": "LISTS_NOT_UNHORSED",
+    "effect": "MAY_REDEPLOY_TO_LISTS_VS_NPC",
+    "limit": "ONCE_PER_TOURNAMENT"
+   }
+  ],
+  "art": "knight_029.png"
+ },
+ {
+  "id": 30,
+  "name": "Alonso Pérez de Guzmán",
+  "shortName": "Alonso",
+  "house": "iberia",
+  "starter": false,
+  "cost": {
+   "reputation": 5,
+   "gold": 3
+  },
+  "stats": {
+   "CROWN": {
+    "attack": 6,
+    "defense": 6
+   },
+   "SWORDS": {
+    "attack": 8,
+    "defense": 7
+   },
+   "HEART": {
+    "attack": 4,
+    "defense": 5
+   }
+  },
+  "text": "When this knight is Victorious at The Lists, gain 2 gold.",
+  "effects": [
+   {
+    "trigger": "LISTS_VICTORIOUS",
+    "effect": "GAIN",
+    "gold": 2
+   }
+  ],
+  "art": "knight_030.png"
+ },
+ {
+  "id": 31,
+  "name": "Suero de Quiñones",
+  "shortName": "Quiñones",
+  "house": "iberia",
+  "starter": false,
+  "cost": {
+   "reputation": 5,
+   "gold": 5
+  },
+  "stats": {
+   "CROWN": {
+    "attack": 4,
+    "defense": 5
+   },
+   "SWORDS": {
+    "attack": 8,
+    "defense": 7
+   },
+   "HEART": {
+    "attack": 6,
+    "defense": 6
+   }
+  },
+  "text": "When this knight is Victorious at The Lists, you may immediately take a Ransom action.",
+  "effects": [
+   {
+    "trigger": "LISTS_VICTORIOUS",
+    "effect": "MAY_TAKE_ACTION",
+    "action": "RANSOM"
+   }
+  ],
+  "art": "knight_031.png"
+ },
+ {
+  "id": 32,
+  "name": "Corwin the Freelance",
+  "shortName": "Corwin",
+  "house": null,
+  "starter": false,
+  "cost": {
+   "reputation": 4,
+   "gold": 3
+  },
+  "stats": {
+   "CROWN": {
+    "attack": 6,
+    "defense": 6
+   },
+   "SWORDS": {
+    "attack": 4,
+    "defense": 5
+   },
+   "HEART": {
+    "attack": 6,
+    "defense": 6
+   }
+  },
+  "text": "When this knight is Victorious at The Lists, gain 4 gold.",
+  "effects": [
+   {
+    "trigger": "LISTS_VICTORIOUS",
+    "effect": "GAIN",
+    "gold": 4
+   }
+  ],
+  "art": "knight_032.png"
+ },
+ {
+  "id": 33,
+  "name": "Captain Elswyth Banner",
+  "shortName": "Elswyth",
+  "house": null,
+  "starter": false,
+  "cost": {
+   "reputation": 5,
+   "gold": 4
+  },
+  "stats": {
+   "CROWN": {
+    "attack": 4,
+    "defense": 5
+   },
+   "SWORDS": {
+    "attack": 6,
+    "defense": 6
+   },
+   "HEART": {
+    "attack": 8,
+    "defense": 7
+   }
+  },
+  "text": "When this knight is deployed to The Faire, you may take up to 2 actions instead of 1.",
+  "effects": [
+   {
+    "trigger": "AT_FAIRE",
+    "effect": "ACTION_COUNT",
+    "count": 2
+   }
+  ],
+  "art": "knight_033.png"
+ },
+ {
+  "id": 34,
+  "name": "Sir John Chandos",
+  "shortName": "Chandos",
+  "house": "albion",
+  "starter": false,
+  "cost": {
+   "reputation": 5,
+   "gold": 5
+  },
+  "stats": {
+   "CROWN": {
+    "attack": 8,
+    "defense": 7
+   },
+   "SWORDS": {
+    "attack": 4,
+    "defense": 5
+   },
+   "HEART": {
+    "attack": 6,
+    "defense": 6
+   }
+  },
+  "text": "When this knight is not Unhorsed at The Lists, gain 1 reputation.",
+  "effects": [
+   {
+    "trigger": "LISTS_NOT_UNHORSED",
+    "effect": "GAIN",
+    "reputation": 1
+   }
+  ],
+  "art": "knight_034.png"
+ },
+ {
+  "id": 35,
+  "name": "Sir James Audley",
+  "shortName": "Audley",
+  "house": "albion",
+  "starter": false,
+  "cost": {
+   "reputation": 5,
+   "gold": 3
+  },
+  "stats": {
+   "CROWN": {
+    "attack": 4,
+    "defense": 5
+   },
+   "SWORDS": {
+    "attack": 6,
+    "defense": 6
+   },
+   "HEART": {
+    "attack": 8,
+    "defense": 7
+   }
+  },
+  "text": "The Ransom cost of this knight is 2 gold.",
+  "effects": [
+   {
+    "trigger": "PASSIVE",
+    "effect": "RANSOM_COST",
+    "gold": 2
+   }
+  ],
+  "art": "knight_035.png"
+ },
+ {
+  "id": 36,
+  "name": "Old Garrick, called the Unbroken",
+  "shortName": "Garrick",
+  "house": null,
+  "starter": false,
+  "cost": {
+   "reputation": 5,
+   "gold": 4
+  },
+  "stats": {
+   "CROWN": {
+    "attack": 4,
+    "defense": 5
+   },
+   "SWORDS": {
+    "attack": 8,
+    "defense": 7
+   },
+   "HEART": {
+    "attack": 6,
+    "defense": 6
+   }
+  },
+  "text": "This knight cannot be Unhorsed at The Lists.",
+  "effects": [
+   {
+    "trigger": "PASSIVE",
+    "effect": "CANNOT_BE_UNHORSED"
+   }
+  ],
+  "art": "knight_036.png"
+ },
+ {
+  "id": 37,
+  "name": "Sir Hugh Calveley",
+  "shortName": "Calveley",
+  "house": "albion",
+  "starter": false,
+  "cost": {
+   "reputation": 4,
+   "gold": 4
+  },
+  "stats": {
+   "CROWN": {
+    "attack": 6,
+    "defense": 6
+   },
+   "SWORDS": {
+    "attack": 4,
+    "defense": 5
+   },
+   "HEART": {
+    "attack": 6,
+    "defense": 6
+   }
+  },
+  "text": "When this knight is Victorious at The Lists, gain 1 reputation for each Albion knight you own.",
+  "effects": [
+   {
+    "trigger": "LISTS_VICTORIOUS",
+    "effect": "GAIN_PER_OWNED_HOUSE_KNIGHT",
+    "reputation": 1,
+    "house": "albion"
+   }
+  ],
+  "art": "knight_037.png"
+ },
+ {
+  "id": 38,
+  "name": "Sir Robert Knolles",
+  "shortName": "Knolles",
+  "house": "albion",
+  "starter": false,
+  "cost": {
+   "reputation": 4,
+   "gold": 3
+  },
+  "stats": {
+   "CROWN": {
+    "attack": 6,
+    "defense": 6
+   },
+   "SWORDS": {
+    "attack": 6,
+    "defense": 6
+   },
+   "HEART": {
+    "attack": 4,
+    "defense": 5
+   }
+  },
+  "text": "When this knight is Victorious at The Lists, you may immediately take the Train action.",
+  "effects": [
+   {
+    "trigger": "LISTS_VICTORIOUS",
+    "effect": "MAY_TAKE_ACTION",
+    "action": "TRAIN"
+   }
+  ],
+  "art": "knight_038.png"
+ },
+ {
+  "id": 39,
+  "name": "Sir Thomas Dagworth",
+  "shortName": "Dagworth",
+  "house": "albion",
+  "starter": false,
+  "cost": {
+   "reputation": 3,
+   "gold": 3
+  },
+  "stats": {
+   "CROWN": {
+    "attack": 6,
+    "defense": 6
+   },
+   "SWORDS": {
+    "attack": 4,
+    "defense": 5
+   },
+   "HEART": {
+    "attack": 4,
+    "defense": 5
+   }
+  },
+  "text": "When this knight is not Unhorsed at The Lists, gain 1 reputation.",
+  "effects": [
+   {
+    "trigger": "LISTS_NOT_UNHORSED",
+    "effect": "GAIN",
+    "reputation": 1
+   }
+  ],
+  "art": "knight_039.png"
+ },
+ {
+  "id": 40,
+  "name": "Olivier de Clisson",
+  "shortName": "Clisson",
+  "house": "albion",
+  "starter": false,
+  "cost": {
+   "reputation": 3,
+   "gold": 2
+  },
+  "stats": {
+   "CROWN": {
+    "attack": 4,
+    "defense": 5
+   },
+   "SWORDS": {
+    "attack": 4,
+    "defense": 5
+   },
+   "HEART": {
+    "attack": 6,
+    "defense": 6
+   }
+  },
+  "text": "During tie-breakers of The Melee, you may re-deploy this knight from The Faire to The Melee. He loses his Faire action.",
+  "effects": [
+   {
+    "trigger": "MELEE_TIEBREAK",
+    "effect": "MAY_REDEPLOY_FAIRE_TO_MELEE"
+   }
+  ],
+  "art": "knight_040.png"
+ },
+ {
+  "id": 41,
+  "name": "Sir William Marshal",
+  "shortName": "Marshal",
+  "house": "albion",
+  "starter": false,
+  "cost": {
+   "reputation": 3,
+   "gold": 1
+  },
+  "stats": {
+   "CROWN": {
+    "attack": 6,
+    "defense": 6
+   },
+   "SWORDS": {
+    "attack": 6,
+    "defense": 6
+   },
+   "HEART": {
+    "attack": 4,
+    "defense": 5
+   }
+  },
+  "text": "When this knight is deployed to The Melee, gain 1 gold.",
+  "effects": [
+   {
+    "trigger": "DEPLOYED_TO_MELEE",
+    "effect": "GAIN",
+    "gold": 1
+   }
+  ],
+  "art": "knight_041.png"
+ },
+ {
+  "id": 42,
+  "name": "Osric the Hired Blade",
+  "shortName": "Osric",
+  "house": null,
+  "starter": false,
+  "cost": {
+   "reputation": 3,
+   "gold": 2
+  },
+  "stats": {
+   "CROWN": {
+    "attack": 4,
+    "defense": 5
+   },
+   "SWORDS": {
+    "attack": 4,
+    "defense": 5
+   },
+   "HEART": {
+    "attack": 6,
+    "defense": 6
+   }
+  },
+  "text": "",
+  "effects": [],
+  "art": "knight_042.png"
+ },
+ {
+  "id": 43,
+  "name": "Geoffroi de Charny",
+  "shortName": "Charny",
+  "house": "francia",
+  "starter": false,
+  "cost": {
+   "reputation": 3,
+   "gold": 3
+  },
+  "stats": {
+   "CROWN": {
+    "attack": 4,
+    "defense": 5
+   },
+   "SWORDS": {
+    "attack": 4,
+    "defense": 5
+   },
+   "HEART": {
+    "attack": 6,
+    "defense": 6
+   }
+  },
+  "text": "If this knight wins The Melee and another Francia knight of yours was also there, gain 2 reputation.",
+  "effects": [
+   {
+    "trigger": "MELEE_WON",
+    "effect": "GAIN_IF_OTHER_OWN_HOUSE_KNIGHT_IN_MELEE",
+    "reputation": 2,
+    "house": "francia"
+   }
+  ],
+  "art": "knight_043.png"
+ },
+ {
+  "id": 44,
+  "name": "Bertrand du Guesclin",
+  "shortName": "Guesclin",
+  "house": "francia",
+  "starter": false,
+  "cost": {
+   "reputation": 3,
+   "gold": 3
+  },
+  "stats": {
+   "CROWN": {
+    "attack": 4,
+    "defense": 5
+   },
+   "SWORDS": {
+    "attack": 4,
+    "defense": 5
+   },
+   "HEART": {
+    "attack": 6,
+    "defense": 6
+   }
+  },
+  "text": "When this knight participates in The Melee, gain 1 reputation.",
+  "effects": [
+   {
+    "trigger": "MELEE_PARTICIPATED",
+    "effect": "GAIN",
+    "reputation": 1
+   }
+  ],
+  "art": "knight_044.png"
+ },
+ {
+  "id": 45,
+  "name": "Jean II Le Maingre",
+  "shortName": "Le Maingre",
+  "house": "francia",
+  "starter": false,
+  "cost": {
+   "reputation": 3,
+   "gold": 1
+  },
+  "stats": {
+   "CROWN": {
+    "attack": 4,
+    "defense": 5
+   },
+   "SWORDS": {
+    "attack": 4,
+    "defense": 5
+   },
+   "HEART": {
+    "attack": 6,
+    "defense": 6
+   }
+  },
+  "text": "If this knight is deployed to The Faire, any Francia knight you persuade costs 0 reputation.",
+  "effects": [
+   {
+    "trigger": "AT_FAIRE",
+    "effect": "PERSUADE_HOUSE_REPUTATION_FREE",
+    "house": "francia"
+   }
+  ],
+  "art": "knight_045.png"
+ },
+ {
+  "id": 46,
+  "name": "Jean de Vienne",
+  "shortName": "Vienne",
+  "house": "francia",
+  "starter": false,
+  "cost": {
+   "reputation": 4,
+   "gold": 4
+  },
+  "stats": {
+   "CROWN": {
+    "attack": 4,
+    "defense": 5
+   },
+   "SWORDS": {
+    "attack": 6,
+    "defense": 6
+   },
+   "HEART": {
+    "attack": 6,
+    "defense": 6
+   }
+  },
+  "text": "When this knight participates in The Melee, gain 1 reputation.",
+  "effects": [
+   {
+    "trigger": "MELEE_PARTICIPATED",
+    "effect": "GAIN",
+    "reputation": 1
+   }
+  ],
+  "art": "knight_046.png"
+ },
+ {
+  "id": 47,
+  "name": "Arnoul d'Audrehem",
+  "shortName": "d'Audrehem",
+  "house": "francia",
+  "starter": false,
+  "cost": {
+   "reputation": 4,
+   "gold": 3
+  },
+  "stats": {
+   "CROWN": {
+    "attack": 6,
+    "defense": 6
+   },
+   "SWORDS": {
+    "attack": 6,
+    "defense": 6
+   },
+   "HEART": {
+    "attack": 4,
+    "defense": 5
+   }
+  },
+  "text": "The Ransom cost of this knight is 2 gold.",
+  "effects": [
+   {
+    "trigger": "PASSIVE",
+    "effect": "RANSOM_COST",
+    "gold": 2
+   }
+  ],
+  "art": "knight_047.png"
+ },
+ {
+  "id": 48,
+  "name": "Charles de Blois",
+  "shortName": "Blois",
+  "house": "francia",
+  "starter": false,
+  "cost": {
+   "reputation": 5,
+   "gold": 5
+  },
+  "stats": {
+   "CROWN": {
+    "attack": 4,
+    "defense": 5
+   },
+   "SWORDS": {
+    "attack": 6,
+    "defense": 6
+   },
+   "HEART": {
+    "attack": 8,
+    "defense": 7
+   }
+  },
+  "text": "When this knight participates in The Melee, gain 1 reputation.",
+  "effects": [
+   {
+    "trigger": "MELEE_PARTICIPATED",
+    "effect": "GAIN",
+    "reputation": 1
+   }
+  ],
+  "art": "knight_048.png"
+ },
+ {
+  "id": 49,
+  "name": "Jacques de Molay",
+  "shortName": "Molay",
+  "house": "francia",
+  "starter": false,
+  "cost": {
+   "reputation": 5,
+   "gold": 3
+  },
+  "stats": {
+   "CROWN": {
+    "attack": 6,
+    "defense": 6
+   },
+   "SWORDS": {
+    "attack": 4,
+    "defense": 5
+   },
+   "HEART": {
+    "attack": 8,
+    "defense": 7
+   }
+  },
+  "text": "After this knight is Victorious at The Lists, he may go to the front of your Melee, replacing your knight there (if any), and use his current ability card(s).",
+  "effects": [
+   {
+    "trigger": "LISTS_VICTORIOUS",
+    "effect": "MAY_MOVE_TO_MELEE_FRONT"
+   }
+  ],
+  "art": "knight_049.png"
+ },
+ {
+  "id": 50,
+  "name": "Bo Jonsson Grip",
+  "shortName": "Grip",
+  "house": "nordland",
+  "starter": false,
+  "cost": {
+   "reputation": 5,
+   "gold": 5
+  },
+  "stats": {
+   "CROWN": {
+    "attack": 4,
+    "defense": 5
+   },
+   "SWORDS": {
+    "attack": 8,
+    "defense": 7
+   },
+   "HEART": {
+    "attack": 6,
+    "defense": 6
+   }
+  },
+  "text": "The Ransom cost of this knight is 2 gold.",
+  "effects": [
+   {
+    "trigger": "PASSIVE",
+    "effect": "RANSOM_COST",
+    "gold": 2
+   }
+  ],
+  "art": "knight_050.png"
+ },
+ {
+  "id": 51,
+  "name": "Karl Ulfsson Sparre",
+  "shortName": "Sparre",
+  "house": "nordland",
+  "starter": false,
+  "cost": {
+   "reputation": 5,
+   "gold": 3
+  },
+  "stats": {
+   "CROWN": {
+    "attack": 6,
+    "defense": 6
+   },
+   "SWORDS": {
+    "attack": 8,
+    "defense": 7
+   },
+   "HEART": {
+    "attack": 4,
+    "defense": 5
+   }
+  },
+  "text": "Whenever this knight gains gold or reputation, you may take the same amount of the other instead.",
+  "effects": [
+   {
+    "trigger": "SELF_GAINS_CURRENCY",
+    "effect": "MAY_SWAP_CURRENCY"
+   }
+  ],
+  "art": "knight_051.png"
+ },
+ {
+  "id": 52,
+  "name": "Stig Andersen Hvide",
+  "shortName": "Hvide",
+  "house": "nordland",
+  "starter": false,
+  "cost": {
+   "reputation": 4,
+   "gold": 4
+  },
+  "stats": {
+   "CROWN": {
+    "attack": 4,
+    "defense": 5
+   },
+   "SWORDS": {
+    "attack": 6,
+    "defense": 6
+   },
+   "HEART": {
+    "attack": 6,
+    "defense": 6
+   }
+  },
+  "text": "If this knight is not Unhorsed at The Lists, he may immediately re-deploy to The Faire (once per tournament).",
+  "effects": [
+   {
+    "trigger": "LISTS_NOT_UNHORSED",
+    "effect": "MAY_REDEPLOY_TO_FAIRE",
+    "limit": "ONCE_PER_TOURNAMENT"
+   }
+  ],
+  "art": "knight_052.png"
+ },
+ {
+  "id": 53,
+  "name": "Erling Vidkunsson",
+  "shortName": "Vidkunsson",
+  "house": "nordland",
+  "starter": false,
+  "cost": {
+   "reputation": 4,
+   "gold": 2
+  },
+  "stats": {
+   "CROWN": {
+    "attack": 4,
+    "defense": 5
+   },
+   "SWORDS": {
+    "attack": 6,
+    "defense": 6
+   },
+   "HEART": {
+    "attack": 6,
+    "defense": 6
+   }
+  },
+  "text": "If this knight participates in The Melee and you win, gain 2 gold.",
+  "effects": [
+   {
+    "trigger": "MELEE_WON",
+    "effect": "GAIN",
+    "gold": 2
+   }
+  ],
+  "art": "knight_053.png"
+ },
+ {
+  "id": 54,
+  "name": "Jon Havtoresson",
+  "shortName": "Havtoresson",
+  "house": "nordland",
+  "starter": false,
+  "cost": {
+   "reputation": 3,
+   "gold": 3
+  },
+  "stats": {
+   "CROWN": {
+    "attack": 4,
+    "defense": 5
+   },
+   "SWORDS": {
+    "attack": 6,
+    "defense": 6
+   },
+   "HEART": {
+    "attack": 4,
+    "defense": 5
+   }
+  },
+  "text": "When this knight is deployed to The Melee, gain 1 gold.",
+  "effects": [
+   {
+    "trigger": "DEPLOYED_TO_MELEE",
+    "effect": "GAIN",
+    "gold": 1
+   }
+  ],
+  "art": "knight_054.png"
+ },
+ {
+  "id": 55,
+  "name": "Nils Turesson Bielke",
+  "shortName": "Bielke",
+  "house": "nordland",
+  "starter": false,
+  "cost": {
+   "reputation": 3,
+   "gold": 2
+  },
+  "stats": {
+   "CROWN": {
+    "attack": 4,
+    "defense": 5
+   },
+   "SWORDS": {
+    "attack": 6,
+    "defense": 6
+   },
+   "HEART": {
+    "attack": 4,
+    "defense": 5
+   }
+  },
+  "text": "After this knight is Not Defeated at The Lists, he may go to the front of your Melee, replacing your knight there (if any), and use his current ability card(s).",
+  "effects": [
+   {
+    "trigger": "LISTS_NOT_DEFEATED",
+    "effect": "MAY_MOVE_TO_MELEE_FRONT"
+   }
+  ],
+  "art": "knight_055.png"
+ },
+ {
+  "id": 56,
+  "name": "Torgils Knutsson",
+  "shortName": "Knutsson",
+  "house": "nordland",
+  "starter": false,
+  "cost": {
+   "reputation": 3,
+   "gold": 2
+  },
+  "stats": {
+   "CROWN": {
+    "attack": 4,
+    "defense": 5
+   },
+   "SWORDS": {
+    "attack": 4,
+    "defense": 5
+   },
+   "HEART": {
+    "attack": 6,
+    "defense": 6
+   }
+  },
+  "text": "When this knight is deployed to The Faire, gain 1 reputation.",
+  "effects": [
+   {
+    "trigger": "DEPLOYED_TO_FAIRE",
+    "effect": "GAIN",
+    "reputation": 1
+   }
+  ],
+  "art": "knight_056.png"
+ }
+]

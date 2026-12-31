@@ -31,6 +31,7 @@
     "status": "play",
     "card": "Lead a company of knights through a year of medieval tournaments.",
     "store": "com.ktapp.cavalierstheboardgame",
+    "play": "/play/cavaliers-the-board-game/",
     "policy": "cavaliers-the-board-game-privacy-policy",
     "image": "cavaliers-the-board-game.webp",
     "imageSize": [

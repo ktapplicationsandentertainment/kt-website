@@ -1,0 +1,8 @@
+[
+{"id":"org.jetbrains.kotlin:kotlin-stdlib","version":"2.3.20","name":"Kotlin","url":"https://kotlinlang.org","licenses":["Apache License 2.0"]},
+{"id":"org.jetbrains.kotlinx:kotlinx-coroutines-core","version":"1.10.2","name":"Kotlin coroutines","url":"https://github.com/Kotlin/kotlinx.coroutines","licenses":["Apache License 2.0"]},
+{"id":"org.jetbrains.kotlinx:kotlinx-serialization-json","version":"1.10.0","name":"Kotlin serialization","url":"https://github.com/Kotlin/kotlinx.serialization","licenses":["Apache License 2.0"]},
+{"id":"org.jetbrains.compose","version":"1.11.1","name":"Compose Multiplatform","url":"https://github.com/JetBrains/compose-multiplatform","licenses":["Apache License 2.0"]},
+{"id":"org.jetbrains.skiko","version":"","name":"Skiko","url":"https://github.com/JetBrains/skiko","licenses":["Apache License 2.0"]},
+{"id":"skia.org","version":"","name":"Skia, copyright 2011 Google Inc.","url":"https://skia.org","licenses":["BSD 3-Clause License"]}
+]

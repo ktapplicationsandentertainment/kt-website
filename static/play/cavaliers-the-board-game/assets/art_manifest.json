@@ -1,0 +1,367 @@
+{
+ "ability_crown.png": {
+  "width": 223,
+  "height": 152,
+  "transparent": true
+ },
+ "ability_heart.png": {
+  "width": 475,
+  "height": 421,
+  "transparent": true
+ },
+ "ability_swords.png": {
+  "width": 538,
+  "height": 572,
+  "transparent": true
+ },
+ "app_icon.png": {
+  "width": 512,
+  "height": 512,
+  "transparent": false
+ },
+ "back_ability.png": {
+  "width": 743,
+  "height": 1024,
+  "transparent": false
+ },
+ "back_knight.png": {
+  "width": 743,
+  "height": 1024,
+  "transparent": false
+ },
+ "house_albion.png": {
+  "width": 243,
+  "height": 237,
+  "transparent": true
+ },
+ "house_francia.png": {
+  "width": 228,
+  "height": 272,
+  "transparent": true
+ },
+ "house_iberia.png": {
+  "width": 232,
+  "height": 221,
+  "transparent": true
+ },
+ "house_italia.png": {
+  "width": 234,
+  "height": 221,
+  "transparent": true
+ },
+ "house_none.png": {
+  "width": 216,
+  "height": 163,
+  "transparent": true
+ },
+ "house_nordland.png": {
+  "width": 244,
+  "height": 251,
+  "transparent": true
+ },
+ "house_teutonia.png": {
+  "width": 258,
+  "height": 260,
+  "transparent": true
+ },
+ "icon_gage.png": {
+  "width": 351,
+  "height": 200,
+  "transparent": true
+ },
+ "icon_gold.png": {
+  "width": 200,
+  "height": 189,
+  "transparent": true
+ },
+ "icon_reputation.png": {
+  "width": 200,
+  "height": 187,
+  "transparent": true
+ },
+ "icon_vp.png": {
+  "width": 632,
+  "height": 575,
+  "transparent": true
+ },
+ "knight_001.png": {
+  "width": 329,
+  "height": 321,
+  "transparent": true
+ },
+ "knight_002.png": {
+  "width": 329,
+  "height": 321,
+  "transparent": true
+ },
+ "knight_003.png": {
+  "width": 329,
+  "height": 321,
+  "transparent": true
+ },
+ "knight_004.png": {
+  "width": 329,
+  "height": 321,
+  "transparent": true
+ },
+ "knight_005.png": {
+  "width": 329,
+  "height": 321,
+  "transparent": true
+ },
+ "knight_006.png": {
+  "width": 329,
+  "height": 321,
+  "transparent": true
+ },
+ "knight_007.png": {
+  "width": 635,
+  "height": 497,
+  "transparent": true
+ },
+ "knight_008.png": {
+  "width": 631,
+  "height": 503,
+  "transparent": true
+ },
+ "knight_009.png": {
+  "width": 631,
+  "height": 502,
+  "transparent": true
+ },
+ "knight_010.png": {
+  "width": 636,
+  "height": 506,
+  "transparent": true
+ },
+ "knight_011.png": {
+  "width": 627,
+  "height": 502,
+  "transparent": true
+ },
+ "knight_012.png": {
+  "width": 673,
+  "height": 673,
+  "transparent": true
+ },
+ "knight_013.png": {
+  "width": 672,
+  "height": 678,
+  "transparent": true
+ },
+ "knight_014.png": {
+  "width": 329,
+  "height": 322,
+  "transparent": true
+ },
+ "knight_015.png": {
+  "width": 329,
+  "height": 321,
+  "transparent": true
+ },
+ "knight_016.png": {
+  "width": 636,
+  "height": 406,
+  "transparent": true
+ },
+ "knight_017.png": {
+  "width": 635,
+  "height": 408,
+  "transparent": true
+ },
+ "knight_018.png": {
+  "width": 633,
+  "height": 406,
+  "transparent": true
+ },
+ "knight_019.png": {
+  "width": 632,
+  "height": 541,
+  "transparent": true
+ },
+ "knight_020.png": {
+  "width": 636,
+  "height": 540,
+  "transparent": true
+ },
+ "knight_021.png": {
+  "width": 634,
+  "height": 730,
+  "transparent": true
+ },
+ "knight_022.png": {
+  "width": 634,
+  "height": 729,
+  "transparent": true
+ },
+ "knight_023.png": {
+  "width": 329,
+  "height": 321,
+  "transparent": true
+ },
+ "knight_024.png": {
+  "width": 329,
+  "height": 321,
+  "transparent": true
+ },
+ "knight_025.png": {
+  "width": 584,
+  "height": 523,
+  "transparent": true
+ },
+ "knight_026.png": {
+  "width": 585,
+  "height": 524,
+  "transparent": true
+ },
+ "knight_027.png": {
+  "width": 587,
+  "height": 526,
+  "transparent": true
+ },
+ "knight_028.png": {
+  "width": 583,
+  "height": 524,
+  "transparent": true
+ },
+ "knight_029.png": {
+  "width": 584,
+  "height": 524,
+  "transparent": true
+ },
+ "knight_030.png": {
+  "width": 819,
+  "height": 690,
+  "transparent": true
+ },
+ "knight_031.png": {
+  "width": 800,
+  "height": 669,
+  "transparent": true
+ },
+ "knight_032.png": {
+  "width": 329,
+  "height": 322,
+  "transparent": true
+ },
+ "knight_033.png": {
+  "width": 329,
+  "height": 321,
+  "transparent": true
+ },
+ "knight_034.png": {
+  "width": 800,
+  "height": 790,
+  "transparent": true
+ },
+ "knight_035.png": {
+  "width": 797,
+  "height": 796,
+  "transparent": true
+ },
+ "knight_036.png": {
+  "width": 329,
+  "height": 321,
+  "transparent": true
+ },
+ "knight_037.png": {
+  "width": 495,
+  "height": 566,
+  "transparent": true
+ },
+ "knight_038.png": {
+  "width": 499,
+  "height": 594,
+  "transparent": true
+ },
+ "knight_039.png": {
+  "width": 499,
+  "height": 520,
+  "transparent": true
+ },
+ "knight_040.png": {
+  "width": 493,
+  "height": 519,
+  "transparent": true
+ },
+ "knight_041.png": {
+  "width": 495,
+  "height": 517,
+  "transparent": true
+ },
+ "knight_042.png": {
+  "width": 329,
+  "height": 321,
+  "transparent": true
+ },
+ "knight_043.png": {
+  "width": 677,
+  "height": 553,
+  "transparent": true
+ },
+ "knight_044.png": {
+  "width": 682,
+  "height": 562,
+  "transparent": true
+ },
+ "knight_045.png": {
+  "width": 678,
+  "height": 552,
+  "transparent": true
+ },
+ "knight_046.png": {
+  "width": 680,
+  "height": 694,
+  "transparent": true
+ },
+ "knight_047.png": {
+  "width": 677,
+  "height": 728,
+  "transparent": true
+ },
+ "knight_048.png": {
+  "width": 741,
+  "height": 801,
+  "transparent": true
+ },
+ "knight_049.png": {
+  "width": 733,
+  "height": 817,
+  "transparent": true
+ },
+ "knight_050.png": {
+  "width": 700,
+  "height": 643,
+  "transparent": true
+ },
+ "knight_051.png": {
+  "width": 701,
+  "height": 642,
+  "transparent": true
+ },
+ "knight_052.png": {
+  "width": 521,
+  "height": 505,
+  "transparent": true
+ },
+ "knight_053.png": {
+  "width": 515,
+  "height": 509,
+  "transparent": true
+ },
+ "knight_054.png": {
+  "width": 514,
+  "height": 485,
+  "transparent": true
+ },
+ "knight_055.png": {
+  "width": 511,
+  "height": 487,
+  "transparent": true
+ },
+ "knight_056.png": {
+  "width": 512,
+  "height": 487,
+  "transparent": true
+ }
+}

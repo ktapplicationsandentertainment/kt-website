@@ -1,0 +1,456 @@
+[
+ {
+  "id": 1,
+  "ability": "HEART",
+  "label": "+2/+3",
+  "text": "+2/+3 at The Lists if this knight is from Albion.",
+  "venue": "LISTS",
+  "rule": {
+   "type": "HOUSE_LISTS",
+   "house": "albion",
+   "attack": 2,
+   "defense": 3
+  }
+ },
+ {
+  "id": 2,
+  "ability": "HEART",
+  "label": "+1/+1 each",
+  "text": "+1/+1 in The Melee for each Albion knight you have in The Melee.",
+  "venue": "MELEE",
+  "rule": {
+   "type": "HOUSE_MELEE",
+   "house": "albion",
+   "attack": 1,
+   "defense": 1
+  }
+ },
+ {
+  "id": 3,
+  "ability": "HEART",
+  "label": "+1/+1 each",
+  "text": "+1/+1 in The Melee for each Francia knight you have in The Melee.",
+  "venue": "MELEE",
+  "rule": {
+   "type": "HOUSE_MELEE",
+   "house": "francia",
+   "attack": 1,
+   "defense": 1
+  }
+ },
+ {
+  "id": 4,
+  "ability": "SWORDS",
+  "label": "+1/+1 each",
+  "text": "+1/+1 in The Melee for each Iberia knight you have in The Melee.",
+  "venue": "MELEE",
+  "rule": {
+   "type": "HOUSE_MELEE",
+   "house": "iberia",
+   "attack": 1,
+   "defense": 1
+  }
+ },
+ {
+  "id": 5,
+  "ability": "SWORDS",
+  "label": "+1/+1 each",
+  "text": "+1/+1 in The Melee for each Nordland knight you have in The Melee.",
+  "venue": "MELEE",
+  "rule": {
+   "type": "HOUSE_MELEE",
+   "house": "nordland",
+   "attack": 1,
+   "defense": 1
+  }
+ },
+ {
+  "id": 6,
+  "ability": "SWORDS",
+  "label": "+2/+3",
+  "text": "+2/+3 at The Lists if this knight is from Iberia.",
+  "venue": "LISTS",
+  "rule": {
+   "type": "HOUSE_LISTS",
+   "house": "iberia",
+   "attack": 2,
+   "defense": 3
+  }
+ },
+ {
+  "id": 7,
+  "ability": "CROWN",
+  "label": "+1/+1 each",
+  "text": "+1/+1 in The Melee for each Teutonia knight you have in The Melee.",
+  "venue": "MELEE",
+  "rule": {
+   "type": "HOUSE_MELEE",
+   "house": "teutonia",
+   "attack": 1,
+   "defense": 1
+  }
+ },
+ {
+  "id": 8,
+  "ability": "CROWN",
+  "label": "+2/+3",
+  "text": "+2/+3 at The Lists if this knight is from Teutonia.",
+  "venue": "LISTS",
+  "rule": {
+   "type": "HOUSE_LISTS",
+   "house": "teutonia",
+   "attack": 2,
+   "defense": 3
+  }
+ },
+ {
+  "id": 9,
+  "ability": "CROWN",
+  "label": "+1/+1 each",
+  "text": "+1/+1 in The Melee for each Italia knight you have in The Melee.",
+  "venue": "MELEE",
+  "rule": {
+   "type": "HOUSE_MELEE",
+   "house": "italia",
+   "attack": 1,
+   "defense": 1
+  }
+ },
+ {
+  "id": 10,
+  "ability": "HEART",
+  "label": "+2/+3",
+  "text": "+2/+3 at The Lists if this knight is from Francia.",
+  "venue": "LISTS",
+  "rule": {
+   "type": "HOUSE_LISTS",
+   "house": "francia",
+   "attack": 2,
+   "defense": 3
+  }
+ },
+ {
+  "id": 11,
+  "ability": "HEART",
+  "label": "+2/+2",
+  "text": "+2/+2 against any knight using a Swords ability.",
+  "venue": "ANY",
+  "rule": {
+   "type": "VERSUS_ABILITY",
+   "ability": "SWORDS",
+   "attack": 2,
+   "defense": 2
+  }
+ },
+ {
+  "id": 12,
+  "ability": "HEART",
+  "label": "+0/+3",
+  "text": "+0/+3",
+  "venue": "ANY",
+  "rule": {
+   "type": "FLAT",
+   "attack": 0,
+   "defense": 3
+  }
+ },
+ {
+  "id": 13,
+  "ability": "SWORDS",
+  "label": "+2/+3",
+  "text": "+2/+3 at The Lists if this knight is from Nordland.",
+  "venue": "LISTS",
+  "rule": {
+   "type": "HOUSE_LISTS",
+   "house": "nordland",
+   "attack": 2,
+   "defense": 3
+  }
+ },
+ {
+  "id": 14,
+  "ability": "SWORDS",
+  "label": "+2/+2",
+  "text": "+2/+2 against any knight using a Crown ability.",
+  "venue": "ANY",
+  "rule": {
+   "type": "VERSUS_ABILITY",
+   "ability": "CROWN",
+   "attack": 2,
+   "defense": 2
+  }
+ },
+ {
+  "id": 15,
+  "ability": "SWORDS",
+  "label": "+0/+3",
+  "text": "+0/+3",
+  "venue": "ANY",
+  "rule": {
+   "type": "FLAT",
+   "attack": 0,
+   "defense": 3
+  }
+ },
+ {
+  "id": 16,
+  "ability": "CROWN",
+  "label": "+2/+3",
+  "text": "+2/+3 at The Lists if this knight is from Italia.",
+  "venue": "LISTS",
+  "rule": {
+   "type": "HOUSE_LISTS",
+   "house": "italia",
+   "attack": 2,
+   "defense": 3
+  }
+ },
+ {
+  "id": 17,
+  "ability": "CROWN",
+  "label": "+2/+2",
+  "text": "+2/+2 against any knight using a Heart ability.",
+  "venue": "ANY",
+  "rule": {
+   "type": "VERSUS_ABILITY",
+   "ability": "HEART",
+   "attack": 2,
+   "defense": 2
+  }
+ },
+ {
+  "id": 18,
+  "ability": "CROWN",
+  "label": "+0/+3",
+  "text": "+0/+3",
+  "venue": "ANY",
+  "rule": {
+   "type": "FLAT",
+   "attack": 0,
+   "defense": 3
+  }
+ },
+ {
+  "id": 19,
+  "ability": "HEART",
+  "label": "Safe",
+  "text": "If this knight would be Unhorsed at The Lists, he is Defeated instead.",
+  "venue": "LISTS",
+  "rule": {
+   "type": "UNHORSED_BECOMES_DEFEATED"
+  }
+ },
+ {
+  "id": 20,
+  "ability": "HEART",
+  "label": "+X/+X",
+  "text": "If this knight's reputation cost is lower than his opponent's (in The Melee, any rival joined knight's), he gains +X/+X, where X is his reputation cost.",
+  "venue": "ANY",
+  "rule": {
+   "type": "UNDERDOG"
+  }
+ },
+ {
+  "id": 21,
+  "ability": "HEART",
+  "label": "+2/+2",
+  "text": "+2/+2 against any Italia or Iberia knight.",
+  "venue": "ANY",
+  "rule": {
+   "type": "VERSUS_HOUSE",
+   "houses": [
+    "italia",
+    "iberia"
+   ],
+   "attack": 2,
+   "defense": 2
+  }
+ },
+ {
+  "id": 22,
+  "ability": "SWORDS",
+  "label": "+3/+2 risk",
+  "text": "+3/+2 at The Lists. If this knight is not Victorious, he is Unhorsed.",
+  "venue": "LISTS",
+  "rule": {
+   "type": "ALL_OR_NOTHING",
+   "attack": 3,
+   "defense": 2
+  }
+ },
+ {
+  "id": 23,
+  "ability": "SWORDS",
+  "label": "+X/+X",
+  "text": "If this knight's reputation cost is lower than his opponent's (in The Melee, any rival joined knight's), he gains +X/+X, where X is his reputation cost.",
+  "venue": "ANY",
+  "rule": {
+   "type": "UNDERDOG"
+  }
+ },
+ {
+  "id": 24,
+  "ability": "SWORDS",
+  "label": "+2/+2",
+  "text": "+2/+2 against any Albion or Teutonia knight.",
+  "venue": "ANY",
+  "rule": {
+   "type": "VERSUS_HOUSE",
+   "houses": [
+    "albion",
+    "teutonia"
+   ],
+   "attack": 2,
+   "defense": 2
+  }
+ },
+ {
+  "id": 25,
+  "ability": "CROWN",
+  "label": "+3/+2 alone",
+  "text": "+3/+2 in The Melee if this is the only knight you have there.",
+  "venue": "MELEE",
+  "rule": {
+   "type": "LONE_MELEE",
+   "attack": 3,
+   "defense": 2
+  }
+ },
+ {
+  "id": 26,
+  "ability": "CROWN",
+  "label": "+X/+X",
+  "text": "If this knight's reputation cost is lower than his opponent's (in The Melee, any rival joined knight's), he gains +X/+X, where X is his reputation cost.",
+  "venue": "ANY",
+  "rule": {
+   "type": "UNDERDOG"
+  }
+ },
+ {
+  "id": 27,
+  "ability": "CROWN",
+  "label": "+2/+2",
+  "text": "+2/+2 against any Francia or Nordland knight.",
+  "venue": "ANY",
+  "rule": {
+   "type": "VERSUS_HOUSE",
+   "houses": [
+    "francia",
+    "nordland"
+   ],
+   "attack": 2,
+   "defense": 2
+  }
+ },
+ {
+  "id": 28,
+  "ability": "HEART",
+  "label": "+2/+2",
+  "text": "+2/+2 against any knight using a Crown ability.",
+  "venue": "ANY",
+  "rule": {
+   "type": "VERSUS_ABILITY",
+   "ability": "CROWN",
+   "attack": 2,
+   "defense": 2
+  }
+ },
+ {
+  "id": 29,
+  "ability": "HEART",
+  "label": "+1/+1",
+  "text": "+1/+1",
+  "venue": "ANY",
+  "rule": {
+   "type": "FLAT",
+   "attack": 1,
+   "defense": 1
+  }
+ },
+ {
+  "id": 30,
+  "ability": "HEART",
+  "label": "+1/+1",
+  "text": "+1/+1",
+  "venue": "ANY",
+  "rule": {
+   "type": "FLAT",
+   "attack": 1,
+   "defense": 1
+  }
+ },
+ {
+  "id": 31,
+  "ability": "SWORDS",
+  "label": "+2/+2",
+  "text": "+2/+2 against any knight using a Heart ability.",
+  "venue": "ANY",
+  "rule": {
+   "type": "VERSUS_ABILITY",
+   "ability": "HEART",
+   "attack": 2,
+   "defense": 2
+  }
+ },
+ {
+  "id": 32,
+  "ability": "SWORDS",
+  "label": "+1/+1",
+  "text": "+1/+1",
+  "venue": "ANY",
+  "rule": {
+   "type": "FLAT",
+   "attack": 1,
+   "defense": 1
+  }
+ },
+ {
+  "id": 33,
+  "ability": "SWORDS",
+  "label": "+1/+1",
+  "text": "+1/+1",
+  "venue": "ANY",
+  "rule": {
+   "type": "FLAT",
+   "attack": 1,
+   "defense": 1
+  }
+ },
+ {
+  "id": 34,
+  "ability": "CROWN",
+  "label": "+2/+2",
+  "text": "+2/+2 against any knight using a Swords ability.",
+  "venue": "ANY",
+  "rule": {
+   "type": "VERSUS_ABILITY",
+   "ability": "SWORDS",
+   "attack": 2,
+   "defense": 2
+  }
+ },
+ {
+  "id": 35,
+  "ability": "CROWN",
+  "label": "+1/+1",
+  "text": "+1/+1",
+  "venue": "ANY",
+  "rule": {
+   "type": "FLAT",
+   "attack": 1,
+   "defense": 1
+  }
+ },
+ {
+  "id": 36,
+  "ability": "CROWN",
+  "label": "+1/+1",
+  "text": "+1/+1",
+  "venue": "ANY",
+  "rule": {
+   "type": "FLAT",
+   "attack": 1,
+   "defense": 1
+  }
+ }
+]

@@ -1,0 +1,92 @@
+{
+ "rulesVersion": "5.0-mobile",
+ "players": {
+  "min": 2,
+  "max": 4
+ },
+ "start": {
+  "gold": 3,
+  "reputation": 3,
+  "gages": 1,
+  "victoryPoints": 0,
+  "starterKnights": 6,
+  "abilityCards": 2
+ },
+ "starterCopiesPerKnight": 6,
+ "knightsDrawnPerTournament": 3,
+ "display": {
+  "knightsBetweenTournaments": 2,
+  "knightsAtFaire": 5,
+  "faceUpAbilityCards": 3
+ },
+ "deployRewards": {
+  "lists": {
+   "gold": 2
+  },
+  "joinMelee": {
+   "reputation": 2
+  },
+  "addToMelee": {
+   "reputation": 1
+  }
+ },
+ "victoryPoints": {
+  "listsWin": 1,
+  "meleeWin": 2,
+  "gageSteal": 1,
+  "passChallengerWin": 2,
+  "passHolder": 2,
+  "unpaidForcedDebt": -1
+ },
+ "notDefeatedNotVictoriousGold": 1,
+ "defaultRansomGold": 3,
+ "unansweredGagePaymentGold": 3,
+ "trainCost": {
+  "reputation": 1,
+  "gold": 1
+ },
+ "tiebreakReputationPerAbilityCard": 2,
+ "fullYear": [
+  "YESTRE",
+  "WAR",
+  "MIDSUMMER",
+  "GORFFENAF",
+  "WAR",
+  "HAERFAST",
+  "SATURNALIA"
+ ],
+ "shortYear": [
+  "YESTRE",
+  "WAR",
+  "RANDOM_MIDDLE",
+  "SATURNALIA"
+ ],
+ "randomMiddle": [
+  "MIDSUMMER",
+  "GORFFENAF",
+  "HAERFAST"
+ ],
+ "events": {
+  "YESTRE": {},
+  "WAR": {
+   "tournament": false
+  },
+  "MIDSUMMER": {
+   "listsDeployReputation": 1
+  },
+  "GORFFENAF": {
+   "onLoss": {
+    "payGold": 1,
+    "gainReputation": 2,
+    "optional": true
+   }
+  },
+  "HAERFAST": {
+   "persuadeReputationFree": true
+  },
+  "SATURNALIA": {
+   "faire": false,
+   "passOfArms": true
+  }
+ }
+}

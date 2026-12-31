@@ -1,0 +1,16 @@
+{
+ "memoryChance": {"FOOL": 0.25, "SQUIRE": 0.5, "KNIGHT": 0.75, "MASTER": 1.0},
+ "misjudgment": {"FOOL": 14, "SQUIRE": 7, "KNIGHT": 3.5, "MASTER": 0},
+ "vpWeight": 10,
+ "ransomCapture": 3,
+ "issueStandIns": [[6, 6], [7, 7], [8, 8]],
+ "rivalJoinChance": 0.5,
+ "rivalJoinStandInAttack": 7,
+ "attachedKnightWinChance": [0.12, 0.05, 0.02],
+ "starterThinningBonus": 1.5,
+ "personalities": {
+  "MELEE": {"goldWeight": 0.8, "repWeight": 1.0, "deckWeight": [2.0, 1.5], "bias": {"LISTS": [0, 0], "MELEE": [2, 2], "FAIRE": [0, 0]}, "gageMinWin": 0.55, "gageHalf": 0},
+  "LISTS": {"goldWeight": 1.0, "repWeight": 0.6, "deckWeight": [1.5, 1.5], "bias": {"LISTS": [3, 3], "MELEE": [0, 0], "FAIRE": [0, 0]}, "gageMinWin": 0.6, "gageHalf": 0},
+  "FAIRE": {"goldWeight": 1.0, "repWeight": 1.0, "deckWeight": [3.0, 1.0], "bias": {"LISTS": [-2, 2], "MELEE": [0, 2], "FAIRE": [5, -2]}, "gageMinWin": 0.55, "gageHalf": 1}
+ }
+}

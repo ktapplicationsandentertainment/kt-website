@@ -91,6 +91,8 @@
     "status": "play",
     "card": "Plan like a board game, then fight it out in a twin-stick arena.",
     "store": "com.ktapp.elementstorm",
+    "play": "/play/element-storm/",
+    "wide": true,
     "policy": "element-storm-privacy-policy",
     "image": "element-storm.webp",
     "imageSize": [

@@ -73,6 +73,8 @@
     "status": "play",
     "card": "Stick-figure fighting with 14 fighters and local multiplayer.",
     "store": "com.ktapp.stickboundchampions",
+    "play": "/play/stickbound-champions/",
+    "wide": true,
     "policy": "stickbound-champions-privacy-policy",
     "image": "stickbound-champions.webp",
     "imageSize": [

@@ -20,4 +20,4 @@ h1{font-size:clamp(2rem,5vw,3.1rem);line-height:1.1;letter-spacing:-.02em;margin
 .tool{background:#fff;color:#1a1633;border-radius:12px;padding:1.5rem;margin:1.5rem 0;overflow-x:auto;color-scheme:light}.tool input{max-width:100%;font:inherit}
 .small{font-size:.95rem;margin-top:2.5rem}footer{border-top:1px solid var(--line);color:var(--soft);font-size:.95rem}footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 2rem;padding-block:.75rem}footer a{color:var(--soft);margin-right:1rem}
 @media(max-width:480px){nav{gap:.25rem 1.05rem;font-size:.95rem}}
-.play-touch{display:none}@media(pointer:coarse),(max-width:600px){.game,.play-frame{display:none}.play-touch{display:flex}}
+.game.wide{max-width:min(960px,calc((100vh - 2rem)*2.1));height:auto;aspect-ratio:2.1}.play-touch{display:none}@media(pointer:coarse),(max-width:600px){.game,.play-frame{display:none}.play-touch{display:flex}}

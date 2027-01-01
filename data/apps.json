@@ -182,9 +182,8 @@
   {
     "slug": "dungeons-undiscovered-ii",
     "name": "Dungeons Undiscovered II",
-    "status": "web",
+    "status": "retired",
     "card": "The dungeon crawl continues. Free to play in your browser.",
-    "play": "https://ktapplicationsandentertainment.github.io/dungeons-undiscovered-ii-web/",
     "policy": "dungeons-undiscovered-ii-privacy-policy",
     "google": "unpublished"
   },

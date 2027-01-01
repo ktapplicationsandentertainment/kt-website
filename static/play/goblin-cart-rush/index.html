@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Goblin Cart Rush</title>
+<style>
+html, body { margin: 0; height: 100%; background: #000; overflow: hidden }
+#game { width: 100%; height: 100% }
+#loading { position: fixed; inset: 0; display: grid; place-content: center; text-align: center; color: #ddd; font: 18px system-ui, sans-serif; padding: 24px }
+</style>
+</head>
+<body>
+<div id="game"></div>
+<div id="loading" role="status">Loading Goblin Cart Rush…</div>
+<script>
+window.failed = () => { const l = document.getElementById('loading'); if (l) l.textContent = 'This game could not start. Please reload the page, or try a newer browser.' };
+addEventListener('error', failed); addEventListener('unhandledrejection', failed);
+// After a resize the graphics library throws its old drawing context away at some later moment, and that turned off the shader
+// the new one was using, which left the screen blank. Keeping the last shader on is harmless.
+for (const C of [window.WebGL2RenderingContext, window.WebGLRenderingContext]) if (C) {
+  const use = C.prototype.useProgram;
+  C.prototype.useProgram = function (p) { if (p) use.call(this, p) };
+}
+</script>
+<script src="game.js"></script>
+</body>
+</html>

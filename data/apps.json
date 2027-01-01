@@ -17,6 +17,7 @@
     "status": "play",
     "card": "Steal a rune-powered cart and race it home. A one-thumb retro shooter.",
     "store": "com.ktapp.goblincartrush",
+    "play": "/play/goblin-cart-rush/",
     "policy": "goblin-cart-rush-privacy-policy",
     "image": "goblin-cart-rush.webp",
     "imageSize": [

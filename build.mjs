@@ -8,7 +8,8 @@ const COMPANY_POLICY = 'kt-applications-and-entertainment-privacy-policy';
 const OUT = 'dist', errors = [], notes = [], pages = new Map();
 if (countToken && !/^[0-9a-f]{32}$/.test(countToken)) errors.push('cloudflareCountToken in data/site.json should be 32 letters and numbers');
 // Counts visits to each page with Cloudflare Web Analytics: free, no cookies. Only on the site's own pages, not inside the games.
-const COUNTER = countToken ? `<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "${countToken}"}'></script>` : '';
+// "send" goes through our own address, because Cloudflare refuses the counts at its usual one (January 2027).
+const COUNTER = countToken ? `<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "${countToken}", "send": {"to": "/cdn-cgi/rum"}}'></script>` : '';
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const by = st => apps.filter(a => a.status === st), store = id => `https://play.google.com/store/apps/details?id=${id}`;
 

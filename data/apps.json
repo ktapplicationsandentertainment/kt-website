@@ -46,6 +46,7 @@
     "status": "play",
     "card": "Klondike, Spider and FreeCell in one app that works offline.",
     "store": "com.ktapp.solitairetableau",
+    "play": "/play/solitaire-tableau/",
     "policy": "solitaire-tableau-privacy-policy",
     "image": "solitaire-tableau.webp",
     "imageSize": [

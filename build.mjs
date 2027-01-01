@@ -2,10 +2,13 @@
 import fs from 'node:fs';
 import path from 'node:path';
 const read = p => fs.readFileSync(p, 'utf8'), json = p => JSON.parse(read(p));
-const apps = json('data/apps.json'), tools = json('data/tools.json'), policies = json('data/policies.json'), { contact } = json('data/site.json');
+const apps = json('data/apps.json'), tools = json('data/tools.json'), policies = json('data/policies.json'), { contact, cloudflareCountToken: countToken } = json('data/site.json');
 const SITE = 'https://www.ktapplicationsandentertainment.com', NAME = 'KT Applications and Entertainment';
 const COMPANY_POLICY = 'kt-applications-and-entertainment-privacy-policy';
 const OUT = 'dist', errors = [], notes = [], pages = new Map();
+if (countToken && !/^[0-9a-f]{32}$/.test(countToken)) errors.push('cloudflareCountToken in data/site.json should be 32 letters and numbers');
+// Counts visits to each page with Cloudflare Web Analytics: free, no cookies. Only on the site's own pages, not inside the games.
+const COUNTER = countToken ? `<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "${countToken}"}'></script>` : '';
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const by = st => apps.filter(a => a.status === st), store = id => `https://play.google.com/store/apps/details?id=${id}`;
 
@@ -23,7 +26,7 @@ function page(slug, title, desc, body, nav = '', image = 'logo.webp') {
 <nav aria-label="Main">${link('/games-and-apps', 'Games')}${link('/lab', 'The Lab')}${link('/developer-tools', 'Tools')}${link('/about', 'About')}${link('/contact', 'Contact')}</nav></div></header>
 <main id="main" class="wrap">${body}</main>
 <footer><div class="wrap"><p>&copy; ${new Date().getFullYear()} KT Applications and Entertainment LLC</p><p><a href="/privacy-policies">Privacy policies</a> <a href="/contact">Contact</a></p></div></footer>
-</body></html>`);
+${COUNTER}</body></html>`);
 }
 const card = a => `<a class="card" href="/${a.slug}">${a.image ? `<img src="/img/${a.image}" alt="" width="${a.imageSize?.[0] ?? 1200}" height="${a.imageSize?.[1] ?? 600}" loading="lazy">` : `<span class="plate" aria-hidden="true">${esc(a.name)}</span>`}<span class="cardtext"><strong>${esc(a.name)}</strong><span>${esc(a.card)}</span></span></a>`;
 const grid = list => `<div class="grid">${list.map(card).join('')}</div>`;
@@ -52,6 +55,7 @@ page('lab', 'The Lab', 'New games and apps, free to try in your browser.', `<h1>
 page('developer-tools', 'Developer Tools', 'Free image tools that run in your browser.', `<h1>Developer tools</h1><p class="lead">Free image tools. Your files are processed in your browser and never uploaded.</p><ul class="toollist">${tools.map(t => `<li><a href="/${t.slug}">${esc(t.name)}</a><span>${esc(t.card)}</span></li>`).join('')}</ul>`, '/developer-tools');
 for (const t of tools) page(t.slug, t.name, t.card, `<article><h1>${esc(t.name)}</h1><div class="tool">${read(`content/tools/${t.slug}.html`)}</div><div class="prose">${read(`content/tools/${t.slug}.about.html`)}</div></article>`, '/developer-tools');
 page('about', 'About', 'Why KT Applications and Entertainment makes games without ads or tracking.', `<h1>Who we are</h1><div class="prose">${read('content/pages/about.html')}</div>`, '/about');
+if (!countToken) notes.push('Visits are not being counted. Add cloudflareCountToken to data/site.json.');
 if (!contact) notes.push('No contact address yet. Set "contact" in data/site.json.');
 page('contact', 'Contact', 'Contact KT Applications and Entertainment.', `<h1>Contact us</h1><p class="lead">${contact ? `Email <a href="mailto:${esc(contact)}">${esc(contact)}</a>` : 'Contact details are coming soon.'}</p>`, '/contact');
 // ---- privacy policies: never delete these, Google Play listings link to them

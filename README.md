@@ -17,6 +17,7 @@ Each app also has a `google` note (`paid`, `unpublished` or `deleted`). It is on
 - **Add a Lab game:** put the game in `static/play/<name>/index.html`, write `content/apps/<name>.html`, and add an entry with `"status": "lab"` and `"play": "/play/<name>/index.html"`.
 - **Move a Lab game to Google Play:** change the status to `play`, then add `store` (the app's ID) and `policy`. Remove `play` unless the web version should stay on the page.
 - **Add a privacy policy:** put it in `content/policies/` and add it to `data/policies.json`.
+- **See which games are popular:** open Web Analytics in the Cloudflare dashboard and look at the paths. Each game's page is its own path.
 - **Change the contact address:** edit `data/site.json`.
 - **Find apps that have left Google Play:** run `npm run check-store`.
 

@@ -1,5 +1,5 @@
-# "no-transform" stops Cloudflare from adding its analytics script to our pages.
-# The privacy policy promises only a total visitor count, so keep this line.
+# "no-transform" stops Cloudflare from adding scripts to our pages by itself.
+# build.mjs adds the visit counter to the site's own pages only, so keep this line.
 /*
   Cache-Control: public, max-age=0, must-revalidate, no-transform
 
